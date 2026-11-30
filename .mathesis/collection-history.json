@@ -17,7 +17,10 @@
     "versions/v2/manuscript/verify.py": "a557c43a0a8f6ad87382b3236d78994a6623e9828383a938aec5c98e02d6e1d7",
     "versions/v2/paper.json": "e52f14bb136ae718a7941cfd7df4ba86f290fd2c448ce33ae6ebdea4eb4a1e12",
     "versions/v2/paper.pdf": "503b4046d6a4750b9f8538ced6949d05086fb5b1f1d22bed5edd3b260e0a38d1",
-    "versions/v2/source.archive": "52a9dcd04c04e876fb58da92a213e37f6ed3c33388b8e70382c2c374fbdfca90"
+    "versions/v2/source.archive": "52a9dcd04c04e876fb58da92a213e37f6ed3c33388b8e70382c2c374fbdfca90",
+    "versions/v3/publication/paper.json": "72d34424c9e96270fa2e0b61e2a9b05691172d914d05d8bfa9464e99e6f3e012",
+    "versions/v3/publication/paper.pdf": "4c763859556d992a44a966b28443b8484bc135145694ce7621afc93c63b47356",
+    "versions/v3/publication/source.archive": "40fbd706f2d197a093444440a13e7f4c194da734fffe14178590fdeadef826db"
   },
   "source_commit": "aaed3090a77af54c4549c9654e732cd0ad95efe2",
   "work": "aks2610-twin-free-theta-separation"

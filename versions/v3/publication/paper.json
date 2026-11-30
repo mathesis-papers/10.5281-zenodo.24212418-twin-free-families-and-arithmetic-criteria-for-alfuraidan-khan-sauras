@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 162919,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "4c763859556d992a44a966b28443b8484bc135145694ce7621afc93c63b47356",
+      "sha256": "4c763859556d992a44a966b28443b8484bc135145694ce7621afc93c63b47356"
+    },
+    "source": {
+      "bytes": 50345,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "40fbd706f2d197a093444440a13e7f4c194da734fffe14178590fdeadef826db",
+      "sha256": "40fbd706f2d197a093444440a13e7f4c194da734fffe14178590fdeadef826db"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For Problems 29 and 30 of Alfuraidan, Khan and Sauras-Altuzarra, arXiv:2610.26875v1, Section 9, p.27, we extend the metric-dimension classification of Knor, Sedlar and Škrekovski (2022). The note gives a uniform bound of two for both theta spectral multiplicities, complete classifications for Theta(3,3,r) and Theta(n,n+1,n+1), and gcd-and-parity criteria for three distinct mixed-parity lengths at least two. Twin-free infinite families realize both separation directions.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "d9bb8a406783c5222849b798f3c2ab738f653d75",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/d9bb8a406783c5222849b798f3c2ab738f653d75/D5/S3/Combinatorics/SpectralGraph/TwinFreeThetaSeparation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 162919,
+      "sha256": "4c763859556d992a44a966b28443b8484bc135145694ce7621afc93c63b47356",
+      "url": "/api/v1/collected-papers/aks2610-twin-free-theta-separation/files/pdf?version=3"
+    },
+    "previous_version": "2",
+    "publication": "public",
+    "published_on": "2026-11-25T23:30:34.082870805Z",
+    "record": "aks2610-twin-free-theta-separation",
+    "repository_name": "aks2610-twin-free-theta-separation",
+    "source": {
+      "bytes": 50345,
+      "sha256": "40fbd706f2d197a093444440a13e7f4c194da734fffe14178590fdeadef826db",
+      "url": "/api/v1/collected-papers/aks2610-twin-free-theta-separation/files/source?version=3"
+    },
+    "title": "Twin-free families and arithmetic criteria for Alfuraidan–Khan–Sauras-Altuzarra’s theta-graph problems: a spectral extension of Knor–Sedlar–Škrekovski",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": "2",
+        "published_on": "2026-11-25T23:30:34.082870805Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "aks2610-twin-free-theta-separation"
+  }
+}
