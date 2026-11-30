@@ -37,6 +37,8 @@ Original authors are listed above. Formalization contributors and attribution ar
 
 [中文阅读](https://papers.trureturing.org/aks2610-twin-free-theta-separation/aks2610-twin-free-theta-separation/zh/) · [Read in English](https://papers.trureturing.org/aks2610-twin-free-theta-separation/aks2610-twin-free-theta-separation/en/)
 
+[Proof contributions · 证明贡献](docs/layer-mathesis/CONTRIBUTE.md) · [Mathesis task pool · 总任务榜](https://mathesis-omega-research.apps.chrono-ai.fun/formalizations?view=list)
+
 [Slides](https://papers.trureturing.org/aks2610-twin-free-theta-separation/aks2610-twin-free-theta-separation/slides/) ([sources](books/aks2610-twin-free-theta-separation/slides/)) · [Videos](https://papers.trureturing.org/aks2610-twin-free-theta-separation/aks2610-twin-free-theta-separation/films/) ([sources](books/aks2610-twin-free-theta-separation/films/))
 
 These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/aks2610-twin-free-theta-separation/mathesis-materials.json).
