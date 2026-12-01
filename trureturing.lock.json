@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d9bb8a406783c5222849b798f3c2ab738f653d75",
-  "pinned_at": "2026-11-14T21:44:57Z",
+  "commit": "3f0c5fe6f71062fc08713ba66b9d56e17512eadb",
+  "pinned_at": "2026-12-01T07:01:50Z",
   "declarations": {
     "D5/S3/Combinatorics/SpectralGraph/TwinFreeThetaSeparation.result": {
       "module": "D5/S3/Combinatorics/SpectralGraph/TwinFreeThetaSeparation",
