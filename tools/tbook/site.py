@@ -8,17 +8,12 @@
     tbook.viz.build             →  <out>/<slug>/viz/
     tbook.film.build            →  <out>/<slug>/films/           films page, posters, the videos (rendered or restored)
     tbook.slides.publish        →  <out>/<slug>/slides/
-    static/**                  →  <out>/** (optional repository-owned pages and assets)
-    site.mounts                 →  <out>/<route>/** (optional configured source directories)
-    site.homepage               →  <out>/index.html (optional standalone HTML)
     generated                   →  index.html (library hub), <slug>/index.html (book landing page),
                                    404.html, manifest.json, .nojekyll, assets/
 
-When a custom homepage is configured, the generated library hub is at ``library/``.
-
 Pages are static HTML written here with every value escaped (:func:`html.escape`; formulas are
-KaTeX's HTML, rendered with ``trust: false``). Pages load ``assets/site.js`` for language switching
-and optionally the Nyx reading assistant. Each page carries every interface string once
+KaTeX's HTML, rendered with ``trust: false``); the only script is ``assets/site.js`` (language
+switch). Each page carries every interface string once
 per site language (elements with ``data-l="<lang>"``); an inline ``<style>`` hides the inactive
 ones, so the default language (the first of ``site.toml``) shows even without JavaScript.
 Strings come from ``theme/i18n/<lang>.toml`` via :func:`tbook.config.s`, plus :data:`SITE_I18N`
@@ -51,7 +46,6 @@ import json
 import os
 import subprocess
 import posixpath
-
 import re
 import shutil
 import sys
@@ -61,9 +55,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import quote, urlsplit
 
-from . import config, lean, mathrender, mdscan, paths, releases, render, site_pages, stats
+from . import config, lean, mathrender, mdscan, paths, render
 from .ledger import LEDGER_FILE
 from .model import OPEN, EditionModel, Env, load_book_models
 
@@ -75,7 +68,6 @@ COVER_WIDTH = 640  # px; 640×1024 covers are sharp on 2× screens at card size
 COVER_SIZE = (640, 1024)
 FORMAL_PREVIEW = 8  # verification list: items shown before "all N"
 MARKER_FILES = ("manifest.json", ".nojekyll")
-LIBRARY_ROUTE = "library/"
 KATEX_CSS = "katex/katex.min.css"  # below assets/, with its fonts in assets/katex/fonts/ (write_assets)
 
 # Interface strings this component adds to theme/i18n/<lang>.toml. Looked up as ``[site] <key>`` in
@@ -100,7 +92,6 @@ SITE_I18N: dict[str, dict[str, str]] = {
         "open_book": "进入本书",
         "authors": "作者",
         "license": "许可",
-        "doi": "DOI",
         "date": "日期",
         "verification": "形式化验证",
         "verification_intro": "以下定理都引用 trureturing 中已冻结的 Lean 声明；链接固定在所钉的提交上，不随上游漂移。",
@@ -138,7 +129,6 @@ SITE_I18N: dict[str, dict[str, str]] = {
         "open_book": "Open the book",
         "authors": "Authors",
         "license": "License",
-        "doi": "DOI",
         "date": "Date",
         "verification": "Formal verification",
         "verification_intro": "Each theorem below cites a frozen Lean declaration in trureturing; the links are fixed "
@@ -346,7 +336,6 @@ class Download:
     variant: str  # screen | print | ""
     name: str
     size: int
-    url: str = ""
 
 
 @dataclass
@@ -359,7 +348,6 @@ class BookView:
     covers: dict[str, str] = field(default_factory=dict)  # edition lang → "cover-<lang>.png"
     built: dict[str, bool] = field(default_factory=dict)
     media: dict[str, list[dict]] = field(default_factory=dict)
-    release_pdfs: dict[str, releases.PdfAsset] | None = None
 
     @property
     def slug(self) -> str:
@@ -399,13 +387,13 @@ def _media_module(part: str):
         return None
 
 
-def _items(part: str, book: config.Book, site: config.Site) -> list[dict]:
+def _items(part: str, book: config.Book) -> list[dict]:
     mod = _media_module(part)
     fn = getattr(mod, "items", None) if mod else None
     if fn is None:
         return []
     try:
-        items = fn(book, site=site) if part == "films" else fn(book)
+        items = fn(book)
     except NotImplementedError:
         return []
     except Exception as exc:  # noqa: BLE001
@@ -415,33 +403,23 @@ def _items(part: str, book: config.Book, site: config.Site) -> list[dict]:
 
 
 def collect(site: config.Site, book: config.Book, bdir: Path, lock: lean.Lock | None,
-            models: dict[str, EditionModel] | None = None, *,
-            release_pdfs: dict[str, releases.PdfAsset] | None = None,
-            release_epubs: dict[str, releases.ReleaseAsset] | None = None) -> BookView:
+            models: dict[str, EditionModel] | None = None) -> BookView:
     """What exists for ``book`` under ``bdir`` (``<out>/<slug>``), for the pages and the manifest."""
-    view = BookView(book=book, bdir=bdir, models=models if models is not None else load_book_models(book),
-                    lock=lock, release_pdfs=release_pdfs)
+    view = BookView(book=book, bdir=bdir, models=models if models is not None else load_book_models(book), lock=lock)
     for ed in book.editions:
         view.built[ed.lang] = (bdir / ed.lang / "index.html").is_file()
         cover = f"cover-{ed.lang}.png"
         if (bdir / cover).is_file():
             view.covers[ed.lang] = cover
         found = []
-        formats = [("pdf", v, v in book.outputs_pdf, release_pdfs) for v in config.PDF_VARIANTS]
-        formats.append(("epub", "", book.outputs_epub, release_epubs))
-        for kind, variant, enabled, assets in formats:
+        for kind, variant in [("pdf", v) for v in config.PDF_VARIANTS] + [("epub", "")]:
             name = book.artifact(ed.lang, kind, variant)
-            if assets is not None:
-                asset = assets.get(name) if enabled else None
-                if asset:
-                    found.append(Download(kind, variant, name, asset.size, asset.url))
-                continue
             f = bdir / "downloads" / name
             if f.is_file():
                 found.append(Download(kind, variant, name, f.stat().st_size))
         view.downloads[ed.lang] = found
     for part in MEDIA_PARTS:
-        view.media[part] = [i for i in _items(part, book, site) if _item_published(bdir, part, i)]
+        view.media[part] = [i for i in _items(part, book) if _item_published(bdir, part, i)]
     return view
 
 
@@ -474,7 +452,7 @@ def _reset(out: Path) -> None:
             entry.unlink()
 
 
-def _remove_hidden_books(out: Path, keep: set[str], *, authored: set[str] = frozenset()) -> list[str]:
+def _remove_hidden_books(out: Path, keep: set[str]) -> list[str]:
     """Remove ``<out>/<slug>`` of every book site.toml [books].hide hides (except ``keep``); returns the slugs.
 
     A full build empties ``out`` first, but a media-only rebuild (``only=``) writes into the site as it is, so
@@ -484,16 +462,6 @@ def _remove_hidden_books(out: Path, keep: set[str], *, authored: set[str] = froz
         hidden = config.hidden_books()
     except config.ConfigError:
         return []
-    if authored.intersection(hidden):
-        try:
-            previous = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-            published = {book["slug"] for book in previous["books"]}
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-        else:
-            # An authored page can use a hidden book's slug. The previous manifest
-            # distinguishes that page from a book that has since been hidden.
-            keep = keep | (authored - published)
     removed = []
     for slug in hidden:
         target = out / slug
@@ -511,130 +479,6 @@ def _ignore_hidden(_dir: str, names: list[str]) -> list[str]:
     return [n for n in names if n.startswith(".")]
 
 
-def _check_overlap(source: Path, out: Path, label: str) -> None:
-    if source.is_relative_to(out) or out.is_relative_to(source):
-        raise config.ConfigError(f"site output {out} overlaps {label}")
-
-
-def _inventory(source: Path, prefix: Path, reserved: set[str], label: str) -> dict[Path, Path]:
-    """Collect visible directory entries, resolving only links confined to the source tree."""
-    routes = {name.casefold(): name for name in reserved}
-    entries: dict[Path, Path] = {}
-    case_paths: set[str] = set()
-
-    def collect(directory: Path, relative: Path, ancestors: tuple[Path, ...]) -> None:
-        for entry in sorted(directory.iterdir()):
-            name = entry.name
-            rel = relative / name
-            here = f"{label}{rel.as_posix()}"
-            if not relative.parts and name.casefold() in routes:
-                raise config.ConfigError(f"{here} collides with generated site route {routes[name.casefold()]!r}")
-            if name.startswith("."):
-                continue
-            target = entry
-            if entry.is_symlink():
-                try:
-                    target = entry.resolve(strict=True)
-                except (OSError, RuntimeError) as exc:
-                    raise config.ConfigError(f"{here}: cannot resolve symlink ({exc})") from exc
-                if not target.is_relative_to(source):
-                    raise config.ConfigError(f"{here}: symlink points outside {label.rstrip()}")
-                if target in ancestors:
-                    raise config.ConfigError(f"{here}: symlink creates a directory cycle")
-                if any(part.startswith(".") for part in target.relative_to(source).parts):
-                    continue
-            key = rel.as_posix().casefold()
-            if key in case_paths:
-                raise config.ConfigError(f"{here} collides with another path in {label.rstrip()}")
-            case_paths.add(key)
-            entries[prefix / rel] = target
-            if target.is_dir():
-                collect(target, rel, (*ancestors, target))
-            elif not target.is_file():
-                raise config.ConfigError(f"{here}: expected a regular file or directory")
-
-    collect(source, Path(), (source,))
-    return entries
-
-
-def _static_inventory(root: Path, out: Path, reserved: set[str]) -> dict[Path, Path]:
-    source = root / "static"
-    if source.is_symlink() or (source.exists() and not source.is_dir()):
-        raise config.ConfigError("static/ must be a directory inside the repository")
-    if not source.exists():
-        return {}
-    _check_overlap(source, out, "static/")
-    return _inventory(source, Path(), reserved, "static/")
-
-
-def _publish_inputs(entries: dict[Path, Path], out: Path) -> list[str]:
-    published = []
-    for rel, target in entries.items():
-        if target.is_dir():
-            continue
-        destination = out / rel
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(target, destination)
-        published.append(rel.as_posix())
-    return published
-
-
-def publish_static(root: Path, out: Path, reserved: set[str]) -> list[str]:
-    """Copy the optional static tree and return the published paths relative to ``out``."""
-    return _publish_inputs(_static_inventory(root.resolve(), out.resolve(), reserved), out)
-
-
-def _declared_source(root: Path, out: Path, source: str, key: str, *, directory: bool) -> Path:
-    path = root / source
-    if any(part.is_symlink() for part in (path, *path.parents) if part.is_relative_to(root)):
-        raise config.ConfigError(f"{key}: {source!r} uses a symlink in its declared path")
-    _check_overlap(path, out, f"{key} ({source})")
-    if not (path.is_dir() if directory else path.is_file()):
-        kind = "directory" if directory else "file"
-        raise config.ConfigError(f"{key}: expected a repository {kind} at {source!r}")
-    return path
-
-
-def _site_inputs(root: Path, out: Path, pages: site_pages.SitePages, reserved: set[str], *,
-                 partial: bool) -> dict[Path, Path]:
-    root, target = root.resolve(), out.resolve()
-    if partial and not (pages.homepage or pages.stylesheet or pages.mounts):
-        if (root / "static").is_dir():
-            _check_overlap((root / "static").resolve(), target, "static/")
-        return {}
-    entries = _static_inventory(root, target, reserved)
-    claimed = {path.as_posix().casefold(): (path, source.is_dir()) for path, source in entries.items()}
-    generated = {name.casefold(): name for name in reserved}
-    mounted: set[str] = set()
-    for route, source in sorted(pages.mounts.items(), key=lambda item: item[0].count("/")):
-        key = f"site.mounts.{route}"
-        path = Path(route)
-        if path.parts[0].casefold() in generated:
-            raise config.ConfigError(f"{key} collides with generated site route {generated[path.parts[0].casefold()]!r}")
-        for segment in (path, *path.parents[:-1]):
-            name = segment.as_posix().casefold()
-            if name in claimed and (segment == path or claimed[name] != (segment, True) or name in mounted):
-                raise config.ConfigError(f"{key} collides with published path {claimed[name][0].as_posix()!r}")
-            claimed[name] = (segment, True)
-        mounted.add(route.casefold())
-        directory = _declared_source(root, target, source, key, directory=True)
-        entries.update(_inventory(directory, path, set(), f"{key} ({source})/"))
-    stylesheet = entries.get(Path(pages.stylesheet))
-    if pages.stylesheet and (stylesheet is None or not stylesheet.is_file()):
-        raise config.ConfigError(f"site.stylesheet: {pages.stylesheet!r} is not a published CSS file from static/ or a mount")
-    if pages.homepage:
-        entries[Path("index.html")] = _declared_source(root, target, pages.homepage, "site.homepage", directory=False)
-    if partial:
-        files = {path for path, source in entries.items() if source.is_file()}
-        files.add(Path(LIBRARY_ROUTE if pages.homepage else "") / "index.html")
-        directories = {parent for path in files for parent in path.parents}
-        for path in sorted(files | directories):
-            destination = out / path
-            if destination.is_symlink() or (destination.exists() and destination.is_dir() != (path in directories)):
-                raise config.ConfigError(f"site output {destination} conflicts with a configured page path; rebuild the full site")
-    return entries
-
-
 # an <iframe> / <video> / <source> start tag (quote-aware: mdBook re-serializes attributes and may leave a raw
 # ">" in them)
 _BOOK_PATH_TAG_RE = re.compile(r'<(?:iframe|video|source)\b(?=(?:[^>"]|"[^"]*")*\sdata-tr-(?:src|poster)=")(?:[^>"]|"[^"]*")*>', re.I)
@@ -643,7 +487,7 @@ _BOOK_PATH_TAG_RE = re.compile(r'<(?:iframe|video|source)\b(?=(?:[^>"]|"[^"]*")*
 _FILM_FIGURE_RE = re.compile(r'(<figure\b(?=(?:[^>"]|"[^"]*")*\sdata-tr-video=")(?:[^>"]|"[^"]*")*>)((?:(?!</figure\b).)*)',
                              re.I | re.S)
 # the start tag of the embed's player (tbook.film _local_player)
-_FILM_PLAYER_RE = re.compile(r'<(?:iframe|video)\b(?=(?:[^>"]|"[^"]*")*\sclass="[^"]*\btr-film-player\b)(?:[^>"]|"[^"]*")*>', re.I)
+_FILM_PLAYER_RE = re.compile(r'<video\b(?=(?:[^>"]|"[^"]*")*\sclass="[^"]*\btr-film-player\b)(?:[^>"]|"[^"]*")*>', re.I)
 FILM_UNBUILT = "tr-film-unbuilt"
 # preload of the player when the site hosts its video (as tbook.film writes it) and when it does not: the hidden
 # player of an unbuilt film must not request the missing file
@@ -690,12 +534,7 @@ def mark_films(page_html: str, bdir: Path) -> str:
             names.append(FILM_UNBUILT)
         if names or _attr(tag, "class", None) is not None:
             tag = _set_attr(tag, "class", " ".join(names))
-        def mark_player(match):
-            player = match.group(0)
-            if player.lower().startswith("<iframe"):
-                return player.replace(' srcdoc=""', "") if built else _set_attr(player, "srcdoc", "")
-            return _set_attr(player, "preload", FILM_PRELOAD[built])
-        content = _FILM_PLAYER_RE.sub(mark_player, content)
+        content = _FILM_PLAYER_RE.sub(lambda v: _set_attr(v.group(0), "preload", FILM_PRELOAD[built]), content)
         return tag + content
 
     return _FILM_FIGURE_RE.sub(repl, page_html)
@@ -744,17 +583,14 @@ def publish_html(book: config.Book, bdir: Path, build_root: Path) -> None:
                 printed.write_text(fix_print_media(printed.read_text(encoding="utf-8")), encoding="utf-8")
 
 
-def publish_downloads(book: config.Book, bdir: Path, build_root: Path, *,
-                      include_pdf: bool = True, include_epub: bool = True) -> None:
+def publish_downloads(book: config.Book, bdir: Path, build_root: Path) -> None:
     src = build_root / "dist" / book.slug
     dst = bdir / "downloads"
     if dst.exists():
         shutil.rmtree(dst)
     if not src.is_dir():
         return
-    files = [f for f in sorted(src.iterdir()) if f.is_file() and not f.name.startswith(".")
-             and (include_pdf or f.suffix.lower() != ".pdf")
-             and (include_epub or f.suffix.lower() != ".epub")]
+    files = [f for f in sorted(src.iterdir()) if f.is_file() and not f.name.startswith(".")]
     if not files:
         return
     dst.mkdir(parents=True)
@@ -792,7 +628,7 @@ def publish_media(site: config.Site, book: config.Book, part: str, dest: Path) -
     mod = _media_module(part)
     if mod is None:
         return None
-    if not _items(part, book, site):
+    if not _items(part, book):
         if dest.exists():
             shutil.rmtree(dest)
         return None
@@ -811,7 +647,7 @@ def publish_media(site: config.Site, book: config.Book, part: str, dest: Path) -
     return None
 
 
-def write_assets(out: Path, *, katex: bool = False, nyx_assistant: bool = False) -> dict[str, str]:
+def write_assets(out: Path, *, katex: bool = False) -> dict[str, str]:
     """assets/ (site.css, site.js, tokens.css, favicon.svg; with ``katex``, KaTeX's stylesheet :data:`KATEX_CSS`
     and its fonts, for the formulas of theorem titles); returns cache-busting versions by path below assets/."""
     adir = out / "assets"
@@ -824,10 +660,6 @@ def write_assets(out: Path, *, katex: bool = False, nyx_assistant: bool = False)
                   (SITE_THEME / "favicon.svg").read_text(encoding="utf-8"))
     (adir / "favicon.svg").write_text(icon, encoding="utf-8")
     names = ["site.css", "site.js", "tokens.css", "favicon.svg"]
-    if nyx_assistant:
-        for name in ("nyx-reader.css", "nyx-reader.js"):
-            shutil.copy2(paths.THEME / "mdbook" / name, adir / name)
-            names.append(name)
     kdir = adir / posixpath.dirname(KATEX_CSS)
     if kdir.is_dir():
         shutil.rmtree(kdir)
@@ -855,37 +687,22 @@ class Frame:
     versions: dict[str, str]
     lock: lean.Lock | None
     math: dict[str, str] = field(default_factory=dict)  # KaTeX HTML of the formulas of theorem titles, by TeX
-    route_langs: tuple[str, ...] = ()
-    pages: site_pages.SitePages = field(default_factory=site_pages.SitePages)
 
     def asset(self, prefix: str, name: str) -> str:
         v = self.versions.get(name)
         return f"{prefix}assets/{name}" + (f"?v={v}" if v else "")
 
-    def language_paths(self, lang: str, slug: str) -> dict[str, str]:
-        book = slug + "/" if slug else ""
-        source = (lang + "/" if lang else "") + book
-        if not source and self.pages.homepage:
-            source = LIBRARY_ROUTE
-        return {
-            code: posixpath.relpath(code + "/" + book, source or ".") + "/"
-            for code in self.route_langs
-        }
-
 
 def page(frame: Frame, *, prefix: str, titles: Callable[[str], str], description: Callable[[str], str],
-         body: str, og_image: str = "", canonical: str = "", lang: str = "", slug: str = "") -> str:
+         body: str, og_image: str = "", canonical: str = "") -> str:
     langs = frame.bi.langs
-    default = lang or langs[0]
-    routes = frame.language_paths(lang, slug)
-    route_attrs = (f' data-page-lang="{esc(lang)}" data-language-paths="{esc(json.dumps(routes))}"'
-                   if routes else "")
+    default = langs[0]
     meta = {lang: {"bcp47": config.bcp47(lang)} for lang in langs}
     title_attrs = "".join(f' data-title-{esc(lang)}="{esc(titles(lang))}"' for lang in langs)
     fonts = _google_fonts()
     head = [
         "<!doctype html>",
-        f'<html lang="{esc(config.bcp47(default))}" data-lang="{esc(default)}" data-default-lang="{esc(default)}"{route_attrs} '
+        f'<html lang="{esc(config.bcp47(default))}" data-lang="{esc(default)}" data-default-lang="{esc(default)}" '
         f'data-langs="{esc(" ".join(langs))}" data-lang-meta="{esc(json.dumps(meta, ensure_ascii=False))}"{title_attrs}>',
         "<head>",
         '<meta charset="utf-8">',
@@ -912,14 +729,10 @@ def page(frame: Frame, *, prefix: str, titles: Callable[[str], str], description
     head.append(f'<link rel="stylesheet" href="{esc(frame.asset(prefix, "tokens.css"))}">')
     if KATEX_CSS in frame.versions and 'class="katex"' in body:  # a page with rendered formulas
         head.append(f'<link rel="stylesheet" href="{esc(frame.asset(prefix, KATEX_CSS))}">')
-    head += [f'<link rel="stylesheet" href="{esc(frame.asset(prefix, "site.css"))}">', lang_style(langs),
-             f'<script src="{esc(frame.asset(prefix, "site.js"))}"></script>']
-    if frame.site.nyx_assistant:
-        head.append(f'<link rel="stylesheet" href="{esc(frame.asset(prefix, "nyx-reader.css"))}">')
-        head.append(f'<script defer src="{esc(frame.asset(prefix, "nyx-reader.js"))}"></script>')
-    if frame.pages.stylesheet:
-        head.append(f'<link rel="stylesheet" href="{esc(prefix + quote(frame.pages.stylesheet))}">')
     head += [
+        f'<link rel="stylesheet" href="{esc(frame.asset(prefix, "site.css"))}">',
+        lang_style(langs),
+        f'<script src="{esc(frame.asset(prefix, "site.js"))}"></script>',
         "</head>",
         "<body>",
         f'<a class="skip" href="#main">{frame.bi.t("skip")}</a>',
@@ -932,23 +745,16 @@ def page(frame: Frame, *, prefix: str, titles: Callable[[str], str], description
     return "\n".join(head) + "\n"
 
 
-def lang_switch(frame: Frame, lang: str = "", slug: str = "") -> str:
+def lang_switch(frame: Frame) -> str:
     langs = frame.bi.langs
     if len(langs) < 2:
         return ""
-    routes = frame.language_paths(lang, slug)
-    if lang:
-        neutral = "../../" + slug + "/" if slug else "../" + (LIBRARY_ROUTE if frame.pages.homepage else "")
-    else:
-        neutral = "./"
-    links = []
-    for code in langs:
-        href = routes.get(code) or f"{neutral}?lang={code}"
-        current = ' aria-current="page"' if code == (lang or langs[0]) else ""
-        links.append(f'<a href="{esc(href)}" data-lang-set="{esc(code)}"{current} '
-                     f'hreflang="{esc(config.bcp47(code))}" lang="{esc(config.bcp47(code))}" '
-                     f'title="{esc(config.s(code, "meta.name"))}">{esc(config.s(code, "meta.short") or code.upper())}</a>')
-    return f'<div class="langs" role="group" {frame.bi.aria(lambda lang: t(lang, "lang_group"))}>{"".join(links)}</div>'
+    buttons = "".join(
+        f'<button type="button" data-lang-set="{esc(lang)}" aria-pressed="{"true" if i == 0 else "false"}" '
+        f'lang="{esc(config.bcp47(lang))}" title="{esc(config.s(lang, "meta.name"))}">'
+        f'{esc(config.s(lang, "meta.short") or lang.upper())}</button>'
+        for i, lang in enumerate(langs))
+    return f'<div class="langs" role="group" {frame.bi.aria(lambda lang: t(lang, "lang_group"))}>{buttons}</div>'
 
 
 def footer(frame: Frame) -> str:
@@ -957,7 +763,7 @@ def footer(frame: Frame) -> str:
     parts = [f"<span>{bi.s('ui.generated_note')}</span>"]
     right = []
     if frame.lock:
-        right.append(f'<a href="{esc(frame.lock.tree_url)}" rel="noopener">{esc(frame.lock.repo_name)}@<code>{esc(frame.lock.commit[:12])}</code></a>')
+        right.append(f'<a href="{esc(frame.lock.tree_url)}" rel="noopener">trureturing@<code>{esc(frame.lock.commit[:12])}</code></a>')
     if name:
         right.append(bi.t("template", name=name, version=version))
     if frame.site.repo:
@@ -970,24 +776,11 @@ def footer(frame: Frame) -> str:
 
 
 def stats_html(bi: Bi, view: BookView, *, extended: bool = False) -> str:
-    """The book landing page adds the evidence breakdown to its Lean total."""
+    """Stat tiles (number above label); LEAN ✓ in green and OPEN in red only."""
     def chip(cls: str, key: str) -> str:
         return bi.span(lambda lang: esc(config.s(lang, key)), cls=f"k {cls}")
 
-    lean_label = chip("ok", "badge.lean") + bi.t("stat_theorems")
-    if extended:
-        primary = view.primary
-        axiom_counts = stats.lean_axiom_counts(primary.formal_envs() if primary else (), view.lock)
-        rows = "".join(
-            f'<div class="{status}"><dt>{bi.s("frozen." + status)}</dt><dd>{n}</dd></div>'
-            for status, n in axiom_counts.items()
-        )
-        lean_tile = (f'<div class="stat ok"><dt>{lean_label}</dt><dd>{sum(axiom_counts.values())}</dd>'
-                     f'<dd class="stat-breakdown"><dl>{rows}</dl></dd></div>')
-    else:
-        lean_tile = f'<div class="stat ok"><dt>{lean_label}</dt><dd>{len(view.verified())}</dd></div>'
-
-    items = []
+    items = [("ok", chip("ok", "badge.lean") + bi.t("stat_theorems"), len(view.verified()))]
     if extended:
         items.append(("", bi.t("stat_decls"), len(view.declarations())))
     items.append(("warn", chip("warn", "badge.open") + bi.t("stat_open"), len(view.open_items())))
@@ -995,7 +788,7 @@ def stats_html(bi: Bi, view: BookView, *, extended: bool = False) -> str:
     if extended:
         items.append(("", bi.t("stat_chapters"), view.chapters()))
     tiles = "".join(f'<div class="stat {cls}"><dt>{label}</dt><dd>{n}</dd></div>' for cls, label, n in items)
-    return f'<dl class="stats">{lean_tile}{tiles}</dl>'
+    return f'<dl class="stats">{tiles}</dl>'
 
 
 def editions_html(bi: Bi, view: BookView, prefix: str) -> str:
@@ -1012,8 +805,7 @@ def editions_html(bi: Bi, view: BookView, prefix: str) -> str:
         for d in view.downloads.get(lang, []):
             mime = "application/pdf" if d.kind == "pdf" else "application/epub+zip"
             dl = ' download' if d.kind == "epub" else ""
-            href = d.url or prefix + "downloads/" + d.name
-            links.append(f'<a class="chip" href="{esc(href)}" type="{mime}" '
+            links.append(f'<a class="chip" href="{esc(prefix + "downloads/" + d.name)}" type="{mime}" '
                          f'hreflang="{esc(ed.bcp47)}"{dl}>{bi.s(labels[(d.kind, d.variant)])} '
                          f'<small>{esc(human_size(d.size))}</small></a>')
         if not links:
@@ -1060,27 +852,25 @@ def media_line(bi: Bi, view: BookView, prefix: str) -> str:
     return f'<p class="media-links">{"".join(links)}</p>' if links else ""
 
 
-def book_card(frame: Frame, view: BookView, *, lang: str, prefix: str) -> str:
+def book_card(frame: Frame, view: BookView) -> str:
     bi, book = frame.bi, view.book
     slug = view.slug
-    landing = ("" if lang else prefix) + slug + "/"
-    content = prefix + slug + "/"
     title = bi.text(lambda lang: config.pick(book.title, view.edition_for(lang), book.languages))
     sub = bi.text(lambda lang: config.pick(book.subtitle, view.edition_for(lang), book.languages)) if book.subtitle else ""
     desc = bi.text(lambda lang: config.pick(book.description, view.edition_for(lang), book.languages)) if book.description else ""
     hid = f"book-{slug}"
     return (
         f'<article class="book panel" aria-labelledby="{esc(hid)}">'
-        f'<a class="cover-link" href="{esc(landing)}" tabindex="-1" aria-hidden="true">{cover_html(bi, view, content, alt=False)}</a>'
+        f'<a class="cover-link" href="{esc(slug)}/" tabindex="-1" aria-hidden="true">{cover_html(bi, view, slug + "/", alt=False)}</a>'
         f'<div class="body">'
         f'<p class="code">{logo_html(book.code)} <span class="ver">· v{esc(book.version)}</span></p>'
-        f'<h3 id="{esc(hid)}"><a href="{esc(landing)}">{title}</a></h3>'
+        f'<h3 id="{esc(hid)}"><a href="{esc(slug)}/">{title}</a></h3>'
         + (f'<p class="subtitle">{sub}</p>' if sub else "")
         + (f'<p class="desc">{desc}</p>' if desc else "")
         + stats_html(bi, view)
-        + media_line(bi, view, landing)
-        + editions_html(bi, view, content)
-        + f'<div class="more"><a class="btn" href="{esc(landing)}">{bi.t("open_book")} <span aria-hidden="true">▸</span></a></div>'
+        + media_line(bi, view, slug + "/")
+        + editions_html(bi, view, slug + "/")
+        + f'<div class="more"><a class="btn" href="{esc(slug)}/">{bi.t("open_book")} <span aria-hidden="true">▸</span></a></div>'
         + "</div></article>"
     )
 
@@ -1088,31 +878,27 @@ def book_card(frame: Frame, view: BookView, *, lang: str, prefix: str) -> str:
 # --------------------------------------------------------------------------- library hub
 
 
-def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
+def index_html(frame: Frame, views: list[BookView]) -> str:
     site, bi, lock = frame.site, frame.bi, frame.lock
-    route = lang + "/" if lang else LIBRARY_ROUTE if frame.pages.homepage else ""
-    prefix = "../" if route else ""
-    home = prefix if frame.pages.homepage else "./"
     logo = logo_text(site)
     total = sum(len(v.verified()) for v in views)
     pills = [f'<span class="pill">{bi.s("ui.books")} <strong>{len(views)}</strong></span>',
              f'<span class="pill ok">LEAN ✓ <strong>{total}</strong></span>']
     if lock:
-        pills.append(f'<a class="pill" href="{esc(lock.tree_url)}" rel="noopener">{esc(lock.repo_name)} '
+        pills.append(f'<a class="pill" href="{esc(lock.tree_url)}" rel="noopener">trureturing '
                      f'<strong>@{esc(lock.commit[:12])} ↗</strong></a>')
     if site.repo:
         pills.append(f'<a class="pill" href="https://github.com/{esc(site.repo)}" rel="noopener">'
                      f'{bi.t("source")} <strong>↗</strong></a>')
     header = (
         '<header class="top">'
-        f'<div class="brand"><a class="logo" href="{esc(home)}" data-text="{esc(logo)}">{logo_html(logo)}</a></div>'
-        f'<nav class="status" {bi.aria(lambda lang: t(lang, "nav_site"))}>{"".join(pills)}{lang_switch(frame, lang)}</nav>'
+        f'<div class="brand"><a class="logo" href="./" data-text="{esc(logo)}">{logo_html(logo)}</a></div>'
+        f'<nav class="status" {bi.aria(lambda lang: t(lang, "nav_site"))}>{"".join(pills)}{lang_switch(frame)}</nav>'
         "</header>"
     )
-    badge_title = "badge.lean_source_title" if lock and lock.mode == "lean-source" else "badge.lean_title"
     legend = (
         '<ul class="legend">'
-        f'<li><span class="k ok">LEAN ✓</span>{bi.s(badge_title)}</li>'
+        f'<li><span class="k ok">LEAN ✓</span>{bi.s("badge.lean_title")}</li>'
         f'<li><span class="k warn">OPEN</span>{bi.s("badge.open_title")}</li>'
         + (f'<li><span class="k dim">PIN</span>{bi.s("ui.pinned_at")} <code>{esc(lock.commit[:12])}</code></li>' if lock else "")
         + "</ul>"
@@ -1128,7 +914,7 @@ def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
         + "</div></section>"
     )
     if views:
-        cards = "".join(book_card(frame, v, lang=lang, prefix=prefix) for v in views)
+        cards = "".join(book_card(frame, v) for v in views)
         grid = f'<div class="books">{cards}</div>'
     else:
         grid = f'<p class="note">{bi.t("books_empty")}</p>'
@@ -1142,10 +928,9 @@ def index_html(frame: Frame, views: list[BookView], lang: str = "") -> str:
     first_cover = ""
     if views and site.base_url and views[0].covers:
         first_cover = site.base_url + views[0].slug + "/" + next(iter(views[0].covers.values()))
-    canonical = site.base_url + route if site.base_url else ""
-    return page(frame, prefix=prefix, titles=lambda lang: site.text(site.title, lang),
+    return page(frame, prefix="", titles=lambda lang: site.text(site.title, lang),
                 description=lambda lang: site.text(site.tagline, lang) or site.text(site.title, lang),
-                body=body, og_image=first_cover, canonical=canonical, lang=lang)
+                body=body, og_image=first_cover, canonical=site.base_url)
 
 
 # --------------------------------------------------------------------------- book landing page
@@ -1163,8 +948,7 @@ def _chapter_counts(model: EditionModel, lock: lean.Lock | None) -> tuple[Counte
     return formal, opened
 
 
-def toc_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | None = None,
-             *, prefix: str = "") -> str:
+def toc_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | None = None) -> str:
     model = view.models.get(ed_lang)
     if model is None or model.summary is None:
         return f'<p class="note">{esc(t(ui_lang, "toc_missing"))}</p>'
@@ -1182,7 +966,7 @@ def toc_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | 
         tag_html = f'<span class="t-tags">{"".join(tags)}</span>' if tags else ""
         target = chapter_html(ch.path) if ch.path else ""
         if target and built and (root / target).is_file():
-            inner = f'<a href="{esc(prefix + ed_lang + "/" + target)}">{title}{tag_html}</a>'
+            inner = f'<a href="{esc(ed_lang + "/" + target)}">{title}{tag_html}</a>'
         else:
             inner = f'<span class="draft">{title}{tag_html}</span>'
         kids = "".join(item(c) for c in ch.children)
@@ -1198,7 +982,7 @@ def toc_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | 
         out.append(item(ch))
     ledger_page = chapter_html(LEDGER_FILE)
     if built and (root / ledger_page).is_file():
-        out.append(f'<li class="ledger"><a href="{esc(prefix + ed_lang + "/" + ledger_page)}">'
+        out.append(f'<li class="ledger"><a href="{esc(ed_lang + "/" + ledger_page)}">'
                    f'<span class="t-title">{esc(config.s(ed_lang, "ledger.title"))}</span>'
                    f'<span class="t-tags"><span class="k ok">LEAN ✓ {sum(formal.values())}</span></span></a></li>')
     note = ""
@@ -1271,8 +1055,7 @@ def title_html(markdown: str, math: dict[str, str] | None = None) -> str:
     return "".join(out)
 
 
-def verification_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | None = None,
-                      *, prefix: str = "") -> str:
+def verification_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str, str] | None = None) -> str:
     """The verification section of a landing page; ``math``: rendered formulas of titles (:func:`render_title_math`)."""
     model = view.models.get(ed_lang)
     lock = view.lock
@@ -1282,7 +1065,7 @@ def verification_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str
     def ref(env: Env) -> str:
         href = _env_href(view, ed_lang, env)
         text = esc(env.ref_text(ed_lang))
-        return f'<a class="ref" href="{esc(prefix + href)}">{text}</a>' if href else f'<span class="ref">{text}</span>'
+        return f'<a class="ref" href="{esc(href)}">{text}</a>' if href else f'<span class="ref">{text}</span>'
 
     def title(env: Env, chip: str = "") -> str:
         text = title_html(model.title_markdown(env), math) if env.title else ""  # [@id] shows its reference text
@@ -1300,11 +1083,7 @@ def verification_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str
         return f"<li>{ref(env)}{title(env, chip)}" + (f'<span class="decls">{"".join(decls)}</span>' if decls else "") + "</li>"
 
     formal = render.verified_envs(model.formal_envs(), lock)
-    intro = t(ui_lang, "verification_intro")
-    if lock:
-        intro = (t(ui_lang, "verification_intro_source", repo=lock.repo_name) if lock.mode == "lean-source"
-                 else intro.replace("trureturing", lock.repo_name))
-    out = [f'<p class="note">{esc(intro)}</p>']
+    out = [f'<p class="note">{esc(t(ui_lang, "verification_intro"))}</p>']
     if formal:
         head, rest = formal[:FORMAL_PREVIEW], formal[FORMAL_PREVIEW:]
         if len(formal) <= FORMAL_PREVIEW + 2:
@@ -1335,7 +1114,7 @@ def verification_html(view: BookView, ed_lang: str, ui_lang: str, math: dict[str
         out.append(f'<p class="note">{esc(t(ui_lang, "open_none"))}</p>')
     ledger_page = chapter_html(LEDGER_FILE)
     if view.built.get(ed_lang) and (view.bdir / ed_lang / ledger_page).is_file():
-        out.append(f'<p><a class="btn" href="{esc(prefix + ed_lang + "/" + ledger_page)}">{esc(t(ui_lang, "ledger_link"))} '
+        out.append(f'<p><a class="btn" href="{esc(ed_lang + "/" + ledger_page)}">{esc(t(ui_lang, "ledger_link"))} '
                    f'<span aria-hidden="true">▸</span></a></p>')
     return "".join(out)
 
@@ -1357,21 +1136,16 @@ def _lean_chips(refs: list) -> str:
     return f'<div class="refs">{"".join(chips)}</div>' if chips else ""
 
 
-def _media_url(prefix: str, target: str) -> str:
-    """Local media links are relative to the book's content directory."""
-    return target if not target or urlsplit(target).scheme or target.startswith("/") else prefix + target
-
-
-def viz_section(bi: Bi, view: BookView, prefix: str = "") -> str:
+def viz_section(bi: Bi, view: BookView) -> str:
     items = view.media.get("viz") or []
     if not items:
         return ""
     langs = view.book.languages
     cards = []
     for it in items:
-        href = _media_url(prefix, str(it.get("href") or ""))
+        href = str(it.get("href") or "")
         thumb = str(it.get("thumb") or "")
-        img = (f'<img src="{esc(_media_url(prefix, thumb))}" alt="" loading="lazy" decoding="async" width="1280" height="720">'
+        img = (f'<img src="{esc(thumb)}" alt="" loading="lazy" decoding="async" width="1280" height="720">'
                if thumb and _exists(view.bdir, thumb) else "")
         code = esc(it.get("code") or it.get("id") or "")
         title = bi.text(lambda lang: _loc(it.get("title"), lang, langs))
@@ -1384,13 +1158,13 @@ def viz_section(bi: Bi, view: BookView, prefix: str = "") -> str:
             f'<div class="actions"><a class="btn" href="{esc(href)}">{bi.s("ui.open_fullscreen")} <span aria-hidden="true">▸</span></a></div>'
             "</div></article>")
     hub = str(items[0].get("hub") or "viz/")
-    more = (f'<a class="aside" href="{esc(_media_url(prefix, hub))}">{bi.t("hub_viz")} ▸</a>' if _exists(view.bdir, hub) else "")
+    more = (f'<a class="aside" href="{esc(hub)}">{bi.t("hub_viz")} ▸</a>' if _exists(view.bdir, hub) else "")
     return (f'<section id="viz" class="sec panel{_wide(items)}" aria-labelledby="viz-title">'
             f'<div class="sec-head"><h2 id="viz-title">{bi.s("ui.visualizations")}</h2>{more}</div>'
             f'<div class="mgrid">{"".join(cards)}</div></section>')
 
 
-def films_section(bi: Bi, view: BookView, prefix: str = "") -> str:
+def films_section(bi: Bi, view: BookView) -> str:
     """Film cards: poster, title, duration; the page on the site (``href``) and the video (``watch_url``).
 
     A video on the site (a relative ``watch_url``) that the build did not publish gets the item's ``note``
@@ -1399,15 +1173,12 @@ def films_section(bi: Bi, view: BookView, prefix: str = "") -> str:
     if not items:
         return ""
     langs = view.book.languages
-    long_form = view.book.long_form_films
-    grouped = any(it.get("id") in long_form for it in items)
-    heading_tag = "h4" if grouped else "h3"
-    long_cards, other_cards = [], []
+    cards = []
     for it in items:
         page_link = _loc(it.get("href"), bi.langs[0], langs)
         page_link = page_link if page_link and _exists(view.bdir, page_link) else ""
         poster = str(it.get("poster") or it.get("thumb") or "")
-        img = (f'<img src="{esc(_media_url(prefix, poster))}" alt="" loading="lazy" decoding="async" width="1280" height="720">'
+        img = (f'<img src="{esc(poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720">'
                if poster and _exists(view.bdir, poster) else "")
 
         # a film with a video of its own never falls back to its page: without the video (not published, or not
@@ -1421,45 +1192,35 @@ def films_section(bi: Bi, view: BookView, prefix: str = "") -> str:
             return url or ("" if own_video else page_link)
 
         title = bi.text(lambda lang: _loc(it.get("title"), lang, langs) or str(it.get("id", "")))
-        heading = f'<a href="{esc(_media_url(prefix, page_link))}">{title}</a>' if page_link else title
+        heading = f'<a href="{esc(page_link)}">{title}</a>' if page_link else title
         summary = _loc(it.get("summary") or it.get("blurb") or it.get("description"), bi.langs[0], langs)
         summary_html = (f'<p class="sum">{bi.text(lambda lang: _loc(it.get("summary") or it.get("blurb") or it.get("description"), lang, langs))}</p>'
                         if summary else "")
         meta = " · ".join(esc(str(it.get(k))) for k in ("duration", "released") if it.get(k))
         def action(lang: str) -> str:
-            link = watch_link(lang)
-            if link:
-                return (f'<a class="btn" href="{esc(_media_url(prefix, link))}" rel="noopener">'
+            if watch_link(lang):
+                return (f'<a class="btn" href="{esc(watch_link(lang))}" rel="noopener">'
                         f'{esc(config.s(lang, "ui.watch"))} <span aria-hidden="true">▸</span></a>')
             note = _loc(it.get("note"), lang, langs)  # e.g. "video not built"
             return f'<span class="muted">{esc(note)}</span>' if note else ""
 
         watch = bi.span(action)
         thumb_target = page_link or watch_link(bi.langs[0])
-        cards = long_cards if it.get("id") in long_form else other_cards
         cards.append(
             '<article class="mcard panel">'
-            + (f'<a class="thumb{"" if img else " blank"}" href="{esc(_media_url(prefix, thumb_target))}" tabindex="-1" aria-hidden="true">{img}'
+            + (f'<a class="thumb{"" if img else " blank"}" href="{esc(thumb_target)}" tabindex="-1" aria-hidden="true">{img}'
                f'<span class="code">{esc(it.get("code") or it.get("id") or "")}</span></a>' if thumb_target else "")
-            + f'<div class="body"><{heading_tag}>{heading}</{heading_tag}>{summary_html}'
+            + f'<div class="body"><h3>{heading}</h3>{summary_html}'
             + (f'<span class="meta-line">{meta}</span>' if meta else "")
             + f'{_lean_chips(it.get("lean"))}<div class="actions">{watch}</div></div></article>')
     hub = str(items[0].get("hub") or "films/")
-    more = f'<a class="aside" href="{esc(_media_url(prefix, hub))}">{bi.t("hub_films")} ▸</a>' if _exists(view.bdir, hub) else ""
-    if grouped:
-        sections = "".join(
-            f'<h3 class="film-group-title">{bi.s(label)}</h3><div class="mgrid">{"".join(cards)}</div>'
-            for label, cards in (("ui.long_form_films", long_cards), ("ui.other_films", other_cards))
-            if cards
-        )
-    else:
-        sections = f'<div class="mgrid">{"".join(other_cards)}</div>'
+    more = f'<a class="aside" href="{esc(hub)}">{bi.t("hub_films")} ▸</a>' if _exists(view.bdir, hub) else ""
     return (f'<section id="films" class="sec panel{_wide(items)}" aria-labelledby="films-title">'
             f'<div class="sec-head"><h2 id="films-title">{bi.s("ui.films")}</h2>{more}</div>'
-            f'{sections}</section>')
+            f'<div class="mgrid">{"".join(cards)}</div></section>')
 
 
-def slides_section(bi: Bi, view: BookView, prefix: str = "") -> str:
+def slides_section(bi: Bi, view: BookView) -> str:
     """Deck cards: title, blurb, slide count; per deck language a row with the deck and its PDF."""
     items = view.media.get("slides") or []
     if not items:
@@ -1477,37 +1238,28 @@ def slides_section(bi: Bi, view: BookView, prefix: str = "") -> str:
             links = []
             h = str(hrefs.get(lang) or "")
             if h and _exists(view.bdir, h):
-                links.append(f'<a class="btn" href="{esc(_media_url(prefix, h))}" hreflang="{esc(config.bcp47(lang))}" lang="{esc(config.bcp47(lang))}">'
+                links.append(f'<a class="btn" href="{esc(h)}" hreflang="{esc(config.bcp47(lang))}" lang="{esc(config.bcp47(lang))}">'
                              f'{esc(config.s(lang, "meta.name") or lang)} <span aria-hidden="true">▸</span></a>')
-            for kind, path in (("pdf", pdfs.get(lang)), ("notes_pdf", it.get("notes_pdf", {}).get(lang))):
-                if not path:
-                    continue
-                if view.release_pdfs is None:
-                    if not _exists(view.bdir, path):
-                        continue
-                    href, size = _media_url(prefix, path), (view.bdir / path).stat().st_size
-                else:
-                    asset = view.release_pdfs.get(Path(path).name)
-                    if not asset:
-                        continue
-                    href, size = asset.url, asset.size
-                if kind == "pdf":
-                    links.append(f'<a class="chip" href="{esc(href)}" type="application/pdf" hreflang="{esc(config.bcp47(lang))}">'
-                                 f'PDF <small>{esc(human_size(size))}</small></a>')
-                else:
-                    from . import slides
-                    links.append(f'<a class="chip" href="{esc(href)}" type="application/pdf">{esc(slides.t(lang, kind))}</a>')
+            p = str(pdfs.get(lang) or "")
+            if p and _exists(view.bdir, p):
+                size = human_size((view.bdir / p).stat().st_size)
+                links.append(f'<a class="chip" href="{esc(p)}" type="application/pdf" hreflang="{esc(config.bcp47(lang))}">'
+                             f'PDF <small>{esc(size)}</small></a>')
+            notes = str(it.get("notes_pdf", {}).get(lang) or "")
+            if notes and _exists(view.bdir, notes):
+                from . import slides
+                links.append(f'<a class="chip" href="{esc(notes)}" type="application/pdf">{esc(slides.t(lang, "notes_pdf"))}</a>')
             if links:
                 rows.append(f'<div class="deck-row" data-ed="{esc(lang)}">{"".join(links)}</div>')
         count = it.get("slides")
         meta = f'<span class="meta-line">{bi.t("slides_count", n=count)}</span>' if isinstance(count, int) and count else ""
         first = next((str(hrefs.get(lang)) for lang in deck_langs if hrefs.get(lang)), "")
-        heading = f'<a href="{esc(_media_url(prefix, first))}">{title}</a>' if first and _exists(view.bdir, first) else title
+        heading = f'<a href="{esc(first)}">{title}</a>' if first and _exists(view.bdir, first) else title
         cards.append('<article class="mcard panel"><div class="body">'
                      f'<h3>{heading}</h3><p class="sum">{blurb}</p>{meta}'
                      f'<div class="decks">{"".join(rows)}</div></div></article>')
     hub = str(items[0].get("index") or "slides/")
-    more = f'<a class="aside" href="{esc(_media_url(prefix, hub))}">{bi.t("hub_slides")} ▸</a>' if _exists(view.bdir, hub) else ""
+    more = f'<a class="aside" href="{esc(hub)}">{bi.t("hub_slides")} ▸</a>' if _exists(view.bdir, hub) else ""
     return (f'<section id="slides" class="sec panel{_wide(items)}" aria-labelledby="slides-title">'
             f'<div class="sec-head"><h2 id="slides-title">{bi.s("ui.slides")}</h2>{more}</div>'
             f'<div class="mgrid">{"".join(cards)}</div></section>')
@@ -1518,12 +1270,9 @@ def _wide(items: list) -> str:
     return " wide" if len(items) >= 3 else ""
 
 
-def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
+def landing_html(frame: Frame, view: BookView) -> str:
     site, bi, lock, book = frame.site, frame.bi, frame.lock, view.book
     langs = book.languages
-    assets = "../../" if lang else "../"
-    content = assets + book.slug + "/" if lang else ""
-    library = "../" + (LIBRARY_ROUTE if frame.pages.homepage and not lang else "")
 
     def ed_text(value) -> Callable[[str], str]:
         return lambda lang: config.pick(value, view.edition_for(lang), langs)
@@ -1534,9 +1283,9 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
         pills.append(f'<span class="pill warn">OPEN <strong>{len(view.open_items())}</strong></span>')
     header = (
         '<header class="top">'
-        f'<div class="brand"><a class="crumb" href="{library}"><span aria-hidden="true">◂ </span>{bi.s("ui.back_to_library")}</a>'
+        f'<div class="brand"><a class="crumb" href="../"><span aria-hidden="true">◂ </span>{bi.s("ui.back_to_library")}</a>'
         f'<p class="logo" data-text="{esc(book.code)}">{logo_html(book.code)}</p></div>'
-        f'<nav class="status" {bi.aria(lambda lang: t(lang, "nav_site"))}>{"".join(pills)}{lang_switch(frame, lang, book.slug)}</nav>'
+        f'<nav class="status" {bi.aria(lambda lang: t(lang, "nav_site"))}>{"".join(pills)}{lang_switch(frame)}</nav>'
         "</header>"
     )
     facts = []
@@ -1545,14 +1294,12 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
     facts.append((bi.s("ui.version"), f"<code>{esc(book.version)}</code>"))
     if book.license:
         facts.append((bi.t("license"), esc(book.license)))
-    if book.doi:
-        facts.append((bi.t("doi"), f'<a href="{esc("https://doi.org/" + book.doi)}" rel="noopener"><code>{esc(book.doi)}</code></a>'))
     if book.date:
         facts.append((bi.t("date"), f"<code>{esc(book.date)}</code>"))
     facts.append((bi.s("ui.language"), " · ".join(
         f'<span lang="{esc(ed.bcp47)}">{esc(config.s(ed.lang, "meta.name") or ed.lang)}</span>' for ed in book.editions)))
     if lock:
-        facts.append((lock.repo_name, f'<a href="{esc(lock.tree_url)}" rel="noopener"><code>{esc(lock.commit[:12])}</code></a>'))
+        facts.append(("trureturing", f'<a href="{esc(lock.tree_url)}" rel="noopener"><code>{esc(lock.commit[:12])}</code></a>'))
     facts_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
 
     sections = [("contents", bi.s("ui.contents")), ("verification", bi.t("verification"))]
@@ -1566,7 +1313,7 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
 
     hero = (
         '<section class="book-hero panel" aria-labelledby="book-title">'
-        f'<figure class="cover">{cover_html(bi, view, content, alt=True, eager=True)}</figure>'
+        f'<figure class="cover">{cover_html(bi, view, "", alt=True, eager=True)}</figure>'
         '<div class="meta">'
         f'<p class="kicker">{logo_html(book.code)} <span class="ver">· v{esc(book.version)}</span></p>'
         f'<h1 id="book-title">{bi.text(ed_text(book.title))}</h1>'
@@ -1575,7 +1322,7 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
         + stats_html(bi, view, extended=True)
         + f'<dl class="facts">{facts_html}</dl>'
         + f'<div id="downloads" class="downloads"><h2 class="sr-only">{bi.t("read_download")}</h2>'
-        + editions_html(bi, view, content)
+        + editions_html(bi, view, "")
         + (f'<p class="note">{bi.t("downloads_none")}</p>'
            if any(view.built.values()) and not any(view.downloads.values()) else "")
         + "</div>"
@@ -1586,8 +1333,7 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
         '<section id="contents" class="sec panel" aria-labelledby="contents-title">'
         f'<div class="sec-head"><h2 id="contents-title">{bi.s("ui.contents")}</h2>'
         f'<span class="aside">{view.chapters()} · {bi.t("stat_chapters")}</span></div>'
-        + bi.block(lambda lang: (toc_html(view, view.edition_for(lang), lang, frame.math, prefix=content),
-                                 view.edition_for(lang)))
+        + bi.block(lambda lang: (toc_html(view, view.edition_for(lang), lang, frame.math), view.edition_for(lang)))
         + "</section>"
     )
     pin = ""
@@ -1599,11 +1345,10 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
         f'<div class="sec-head"><h2 id="verification-title">{bi.t("verification")}</h2>'
         f'<span class="aside">LEAN ✓ {len(view.verified())} · OPEN {len(view.open_items())}</span></div>'
         + pin
-        + bi.block(lambda lang: (verification_html(view, view.edition_for(lang), lang, frame.math, prefix=content),
-                                 view.edition_for(lang)))
+        + bi.block(lambda lang: (verification_html(view, view.edition_for(lang), lang, frame.math), view.edition_for(lang)))
         + "</section>"
     )
-    media = viz_section(bi, view, content) + films_section(bi, view, content) + slides_section(bi, view, content)
+    media = viz_section(bi, view) + films_section(bi, view) + slides_section(bi, view)
     media = f'<div class="media">{media}</div>' if media else ""
     body = (f'{header}<main id="main" tabindex="-1">{hero}<div class="cols">{contents}{verification}</div>'
             f'{media}</main>{footer(frame)}')
@@ -1611,17 +1356,16 @@ def landing_html(frame: Frame, view: BookView, lang: str = "") -> str:
     if site.base_url and view.covers:
         og = site.book_url(book.slug, view.covers.get(book.primary.lang) or next(iter(view.covers.values())))
     site_title = lambda lang: site.text(site.title, lang)  # noqa: E731
-    canonical = site.base_url + (lang + "/" if lang else "") + book.slug + "/" if site.base_url else ""
-    return page(frame, prefix=assets,
+    return page(frame, prefix="../",
                 titles=lambda lang: f"{ed_text(book.title)(lang)} · {site_title(lang)}",
                 description=lambda lang: ed_text(book.description)(lang) or ed_text(book.subtitle)(lang),
-                body=body, og_image=og, canonical=canonical, lang=lang, slug=book.slug)
+                body=body, og_image=og, canonical=site.book_url(book.slug) + "/" if site.base_url else "")
 
 
 # --------------------------------------------------------------------------- 404 and manifest
 
 
-def not_found_html(site: config.Site, library: str = "") -> str:
+def not_found_html(site: config.Site) -> str:
     """Self-contained 404 (GitHub Pages serves it at any depth, so it loads no relative assets)."""
     from .serve import base_path
 
@@ -1634,7 +1378,7 @@ def not_found_html(site: config.Site, library: str = "") -> str:
         "\n  // Base path unknown at build time: a project site lives under /<repo>/ on github.io.\n"
         "  if (/\\.github\\.io$/.test(location.hostname) && !/^[^.]+\\.github\\.io$/.test(location.pathname.split('/')[1] || '')) {\n"
         "    var seg = location.pathname.split('/').filter(Boolean)[0];\n"
-        f"    document.getElementById('home').href = (seg ? '/' + seg + '/' : '/') + {json.dumps(library)};\n  }}")
+        "    document.getElementById('home').href = seg ? '/' + seg + '/' : '/';\n  }")
     return f"""<!doctype html>
 <html lang="{esc(config.bcp47(langs[0]))}">
 <head>
@@ -1668,7 +1412,7 @@ a:focus-visible {{ outline: 2px solid var(--tr-amber); outline-offset: 3px; }}
   <h1>{esc(t(langs[0], "lost_title"))}</h1>
   {texts}
   <code id="path"></code>
-  <a id="home" href="{esc(base + library)}">{home}</a>
+  <a id="home" href="{esc(base)}">{home}</a>
 </main>
 <script>
   document.getElementById('path').textContent = location.pathname;{guess}
@@ -1684,9 +1428,7 @@ def _generated_at() -> str:
     return when.replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def manifest(site: config.Site, views: list[BookView], lock: lean.Lock | None,
-             release_pdfs: dict[str, releases.PdfAsset] | None = None,
-             release_epubs: dict[str, releases.ReleaseAsset] | None = None) -> dict:
+def manifest(site: config.Site, views: list[BookView], lock: lean.Lock | None) -> dict:
     """``manifest.json`` (schema ``trureturing-books.site.v1``)."""
     name, version = _template_info()
     books = []
@@ -1695,8 +1437,6 @@ def manifest(site: config.Site, views: list[BookView], lock: lean.Lock | None,
         files = []
         for ed in book.editions:
             for d in v.downloads.get(ed.lang, []):
-                if d.url:
-                    continue
                 f = v.bdir / "downloads" / d.name
                 files.append({"path": f"{book.slug}/downloads/{d.name}", "size": d.size, "sha256": _sha256(f),
                               "kind": d.kind, "lang": ed.lang, "variant": d.variant or None})
@@ -1705,7 +1445,7 @@ def manifest(site: config.Site, views: list[BookView], lock: lean.Lock | None,
                 f = v.bdir / cover
                 files.append({"path": f"{book.slug}/{cover}", "size": f.stat().st_size, "sha256": _sha256(f),
                               "kind": "cover", "lang": ed.lang, "variant": "screen"})
-        for it in [] if site.pdf_release_only else v.media.get("slides", []):
+        for it in v.media.get("slides", []):
             pdfs = it.get("pdf") if isinstance(it.get("pdf"), dict) else {}
             pdfs = dict(pdfs)
             for lang, rel in sorted(it.get("notes_pdf", {}).items()):
@@ -1736,11 +1476,6 @@ def manifest(site: config.Site, views: list[BookView], lock: lean.Lock | None,
     from . import requests
     return {
         "schema": SCHEMA,
-        **({"release_pdf_digest": releases.pdf_digest(release_pdfs)} if release_pdfs is not None else {}),
-        **({"release_epub_digest": releases.asset_digest(release_epubs)} if release_epubs is not None
-           and any(v.book.outputs_epub for v in views) else {}),
-        **({"release_film_digest": releases.asset_digest(releases.film_assets(site.repo))} if site.film_release_only
-           and any(v.media.get("films") for v in views) else {}),
         "generated_at": _generated_at(),
         "site": {"title": {lang: site.text(site.title, lang) for lang in site.languages},
                  "languages": site.languages, "base_url": site.base_url or None, "repo": site.repo or None},
@@ -1801,32 +1536,12 @@ def build(site, books, out_dir: Path, only: set[str] | None = None, *, build_roo
     not only ``books``. ``build_root`` overrides ``build/`` (tests).
     """
     out = Path(out_dir)
-    parts = set(only) if only else None
     build_root = Path(build_root) if build_root else paths.BUILD
+    parts = set(only) if only else None
     if parts is not None:
         unknown = parts - set(MEDIA_PARTS)
         if unknown:
             raise SiteError(f"only= accepts {', '.join(MEDIA_PARTS)}; got {', '.join(sorted(unknown))}")
-    site_books = list(books) if parts is None else _site_books(list(books), out)
-    langs = list(site.languages) or ["zh", "en"]
-    book_slugs = {book.slug for book in site_books} | set(config.book_slugs())
-    folded_slugs = {slug.casefold() for slug in book_slugs}
-    route_langs = tuple(lang for lang in langs if lang.casefold() not in folded_slugs) if len(langs) > 1 else ()
-    reserved = {"index.html", "404.html", "assets", *MARKER_FILES, *route_langs, *book_slugs}
-    pages = site_pages.parse(site.raw.get("site", {}))
-    library = LIBRARY_ROUTE if pages.homepage else ""
-    if library:
-        if any(name.casefold() == library.rstrip("/") for name in reserved):
-            raise config.ConfigError(f"site.homepage: {LIBRARY_ROUTE} collides with a generated site route")
-        reserved.add(library.rstrip("/"))
-    catalogue = out / library / "index.html"
-    inputs = _site_inputs(site.root, out, pages, reserved, partial=parts is not None)
-    release_pdfs = None
-    if site.pdf_release_only:
-        release_pdfs = releases.pdf_assets(site.repo) if site_books else {}
-    release_epubs = None
-    if site.epub_release_only:
-        release_epubs = releases.epub_assets(site.repo) if any(book.outputs_epub for book in site_books) else {}
     lock = _load_lock()
     if parts is None:
         _reset(out)
@@ -1834,23 +1549,16 @@ def build(site, books, out_dir: Path, only: set[str] | None = None, *, build_roo
     problems: list[str] = []
     views: list[BookView] = []
     rebuilt = {b.slug for b in books}
-    removed = []
-    if parts is not None:
-        static = site.root / "static"
-        authored = {path.parts[0] for path in inputs}
-        if static.is_dir():
-            authored.update(path.name for path in static.iterdir() if path.exists())
-        removed = _remove_hidden_books(out, rebuilt, authored=authored)
+    removed = _remove_hidden_books(out, rebuilt)
     if removed:
         _warn(f"removed the pages of {', '.join(removed)} (hidden by site.toml [books].hide)")
-    for book in site_books:
+    for book in books if parts is None else _site_books(list(books), out):
         bdir = out / book.slug
         bdir.mkdir(parents=True, exist_ok=True)
         models = load_book_models(book)
         if parts is None:
             publish_html(book, bdir, build_root)
-            publish_downloads(book, bdir, build_root,
-                              include_pdf=not site.pdf_release_only, include_epub=not site.epub_release_only)
+            publish_downloads(book, bdir, build_root)
             publish_covers(site, book, bdir, models, lock)
         for part in MEDIA_PARTS:
             if book.slug in rebuilt and (parts is None or part in parts):
@@ -1859,31 +1567,19 @@ def build(site, books, out_dir: Path, only: set[str] | None = None, *, build_roo
                     problems.append(err)
         if book.slug in rebuilt and (parts is None or "films" in parts):
             publish_film_marks(book, bdir)
-        views.append(collect(site, book, bdir, lock, models,
-                             release_pdfs=release_pdfs, release_epubs=release_epubs))
+        views.append(collect(site, book, bdir, lock, models))
+    langs = list(site.languages) or ["zh", "en"]
     math = render_title_math(views)
-    versions = write_assets(out, katex=bool(math), nyx_assistant=site.nyx_assistant)
+    versions = write_assets(out, katex=bool(math))
     frame = Frame(site=site, bi=Bi(langs), versions=versions, lock=lock,
-                  math=math if KATEX_CSS in versions else {}, route_langs=route_langs, pages=pages)
+                  math=math if KATEX_CSS in versions else {})  # no stylesheet: the formulas stay TeX
     for v in views:
         (v.bdir / "index.html").write_text(landing_html(frame, v), encoding="utf-8")
-    catalogue.parent.mkdir(parents=True, exist_ok=True)
-    catalogue.write_text(index_html(frame, views), encoding="utf-8")
-    for lang in route_langs:
-        directory = out / lang
-        directory.mkdir(exist_ok=True)
-        (directory / "index.html").write_text(index_html(frame, views, lang), encoding="utf-8")
-        for slug in removed:
-            (directory / slug / "index.html").unlink(missing_ok=True)
-        for v in views:
-            landing = directory / v.slug
-            landing.mkdir(exist_ok=True)
-            (landing / "index.html").write_text(landing_html(frame, v, lang), encoding="utf-8")
-    (out / "404.html").write_text(not_found_html(site, library), encoding="utf-8")
+    (out / "index.html").write_text(index_html(frame, views), encoding="utf-8")
+    (out / "404.html").write_text(not_found_html(site), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    data = manifest(site, views, lock, release_pdfs, release_epubs)
-    (out / "manifest.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    _publish_inputs(inputs, out)
+    (out / "manifest.json").write_text(json.dumps(manifest(site, views, lock), ensure_ascii=False, indent=2) + "\n",
+                                       encoding="utf-8")
     if problems:
         raise SiteError(f"site written to {out} with {len(problems)} problem(s):\n  " + "\n  ".join(problems))
     post_build(site, out)

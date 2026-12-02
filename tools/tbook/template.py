@@ -77,8 +77,6 @@ MIGRATIONS_DIR = "tools/migrations"
 CHANGELOG = "docs/CHANGELOG.md"
 SELF_FILES = (TEMPLATE_TOML, MANIFEST_NAME)  # never listed in the manifest itself
 LAYER_DIR = "template.d"
-LAYER_CONFIG_SUFFIX = ".toml"
-LAYER_MANIFEST_SUFFIX = ".manifest.json"
 LAYER_RE = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 LAYER_PREFIXES = ("docs/layer-", "skills/layer-", ".github/workflows/layer-")
 
@@ -151,8 +149,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "migration_failed": "{name} 失败：{error}",
         "changelog_link": "阅读跨越的各版本说明，处理标为“需要手动操作”的条目：{link}",
         "next_conflicts": "逐个合并冲突：比较每个文件与旁边的 `.template-new`，保留需要的改动后删除 `.template-new`。",
-        "next_install": "依赖声明变化时安装对应依赖：`pip install -r requirements.txt`、`npm ci`。",
-        "next_verify": "先用 `./tbook test --list` 核对范围，再运行 `./tbook test`；结构检查和格式构建仅覆盖受影响书籍，浏览器只测改动及其依赖。",
+        "next_install": "重新安装依赖：`pip install -r requirements.txt`、`npm ci`。",
+        "next_verify": "验证：`./tbook doctor`、`./tbook check`、`./tbook build all`，并运行单元测试。",
         "next_feedback": "本地对托管文件的改动应回馈模板仓库（`skills/template-update` B 节），否则每次升级都会再次冲突。",
         "wrote_summary": "摘要已写入 {path}",
     },
@@ -205,8 +203,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "migration_failed": "{name} failed: {error}",
         "changelog_link": "Read the notes of every version crossed and act on items marked as needing manual steps: {link}",
         "next_conflicts": "Resolve each conflict: compare the file with the `.template-new` next to it, keep what you need, then delete the `.template-new`.",
-        "next_install": "Install the corresponding dependencies when their declarations change: `pip install -r requirements.txt`, `npm ci`.",
-        "next_verify": "Review `./tbook test --list`, then run `./tbook test`; check and build affected books/formats only, with browsers limited to changed inputs and their consumers.",
+        "next_install": "Reinstall dependencies: `pip install -r requirements.txt`, `npm ci`.",
+        "next_verify": "Verify: `./tbook doctor`, `./tbook check`, `./tbook build all`, and run the unit tests.",
         "next_feedback": "Contribute local changes to managed files back to the template (`skills/template-update`, section B), or they will conflict on every update.",
         "wrote_summary": "Summary written to {path}",
     },
@@ -290,11 +288,11 @@ class TemplateConfig:
 
     @property
     def config_path(self) -> str:
-        return layer_metadata_paths(self.layer)[0] if self.layer else TEMPLATE_TOML
+        return f"{LAYER_DIR}/{self.layer}.toml" if self.layer else TEMPLATE_TOML
 
     @property
     def manifest_path(self) -> str:
-        return layer_metadata_paths(self.layer)[1] if self.layer else MANIFEST_NAME
+        return f"{LAYER_DIR}/{self.layer}.manifest.json" if self.layer else MANIFEST_NAME
 
     @property
     def migrations_dir(self) -> str:
@@ -333,7 +331,7 @@ class TemplateConfig:
     @classmethod
     def load(cls, root: Path, layer: str | None = None) -> "TemplateConfig":
         validate_layer_name(layer)
-        path = root / (layer_metadata_paths(layer)[0] if layer else TEMPLATE_TOML)
+        path = root / (f"{LAYER_DIR}/{layer}.toml" if layer else TEMPLATE_TOML)
         if not path.is_file():
             if layer:
                 raise TemplateError(f"{path}: layer is not installed (use ./tbook template install {layer} --source <source>)")
@@ -369,27 +367,8 @@ def validate_layer_name(name: str | None) -> None:
         raise TemplateError(f"invalid layer name {name!r}; use lowercase words, digits and hyphens (upstream is reserved)")
 
 
-def layer_metadata_paths(layer: str) -> tuple[str, str]:
-    prefix = f"{LAYER_DIR}/{layer}"
-    return prefix + LAYER_CONFIG_SUFFIX, prefix + LAYER_MANIFEST_SUFFIX
-
-
-def layer_metadata_name(path: str) -> str | None:
-    directory, _, filename = path.rpartition("/")
-    if directory == LAYER_DIR:
-        for suffix in (LAYER_CONFIG_SUFFIX, LAYER_MANIFEST_SUFFIX):
-            if filename.endswith(suffix):
-                name = filename.removesuffix(suffix)
-                try:
-                    validate_layer_name(name)
-                except TemplateError:
-                    return None
-                return name
-    return None
-
-
 def layer_configs(root: Path) -> list[TemplateConfig]:
-    return [TemplateConfig.load(root, p.stem) for p in sorted((root / LAYER_DIR).glob("*" + LAYER_CONFIG_SUFFIX))]
+    return [TemplateConfig.load(root, p.stem) for p in sorted((root / LAYER_DIR).glob("*.toml"))]
 
 
 def _overlap(a: str, b: str) -> bool:
@@ -650,13 +629,10 @@ def cmd_manifest(root: Path, *, check: bool = False, layer: str | None = None, o
     if check:
         if unreadable:
             diff = [f"  {unreadable}"]
-        elif old is None:
-            diff = [f"  {cfg.manifest_path} does not exist"]
         else:
-            diff = manifest_diff(old, new) if old.to_json() != new.to_json() else []
+            diff = manifest_diff(old, new) if old is None or old.to_json() != new.to_json() else []
         if diff:
-            command = f"./tbook template manifest --layer {layer}" if layer else "./tbook template manifest"
-            out(f"{cfg.manifest_path} is out of date; run {command} and commit it:")
+            out(f"{cfg.manifest_path} is out of date; run ./tbook template manifest and commit it:")
             for line in diff[:200]:
                 out(line)
             if len(diff) > 200:

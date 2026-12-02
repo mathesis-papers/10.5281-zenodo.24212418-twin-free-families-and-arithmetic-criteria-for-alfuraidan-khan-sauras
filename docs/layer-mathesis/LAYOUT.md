@@ -6,39 +6,23 @@ layer consistency workflow. A selected paper has exactly four zones:
 | Zone | Paths | Writer |
 |---|---|---|
 | 1 · Paper record | `paper.json`, `CITATION.cff`, `paper.pdf`, `source.archive`, `manuscript/`, `formalization/nodes.json`, `LICENSES/`, `.mathesis/`, optional `versions/` | The Mathesis publisher imports frozen files. `.mathesis/generated.json` is the unchanged catalog manifest; `.mathesis/book.json` is the integration mapping. Paper-sync maintains the sole statement comparison record, either `.mathesis/REVIEW.md` or `.mathesis/review.json`. A migrated collection retains immutable version snapshots with the separate collection-history inventory described below. |
-| 2 · Content | One selected book at `books/<slug>/`: `book.toml`, `zh/`, `en/`, `figures/`, `viz/`, `films/`, `slides/`, `assets/`. The two optional upstream references may also be present. | Author or preparing agent. The slug is `paper.json`'s work id. A shorter slug requires a nonempty `short_slug_reason` in the book mapping. Persist empty media directories with `.gitkeep`, as fill does. |
+| 2 · Content | Exactly `books/<slug>/`: `book.toml`, `zh/`, `en/`, `figures/`, `viz/`, `films/`, `slides/`, `assets/` | Author or preparing agent. The slug is `paper.json`'s work id. A shorter slug requires a nonempty `short_slug_reason` in the book mapping. Persist empty media directories with `.gitkeep`, as fill does. |
 | 3 · Machinery | Upstream `template.toml` managed paths and installed layer managed paths | Template/layer maintainers, through `tbook template update`. Excluded namespaces are not permission to add local files: `docs/project/` and local skills are outside this layout. Managed files must be listed in the corresponding template manifest. |
-| 4 · Repository front | `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`, `PROJECT.md`, `site.toml`, `trureturing.lock.json`, `template.d/` | The host owns its README until the publisher selects a catalog paper and generates its front. Maintainers configure the remaining front through the existing publisher and template interfaces. `template.d/` contains only installed layer configurations and manifests. |
+| 4 · Repository front | `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`, `PROJECT.md`, `site.toml`, `trureturing.lock.json`, `template.d/` | Publisher generates the README; maintainers configure the remaining front through the existing publisher/template interfaces. `template.d/` contains only installed layer configurations and manifests. |
 
-An optional author-owned `lean/` directory is available to selected papers and
-standalone proof workspaces. Install it with the [native setup](HARNESS.md),
-which calls the existing core proof harness. In a standalone workspace, the
-installed `lean/targets.json` file establishes layout ownership without catalog
-publication metadata. Registry presence establishes no target admission, source
-correspondence, proof truth or publication readiness. Its two exported
+The selected paper's content zone also supports an optional author-owned
+`lean/` directory. Install it with the native proof harness. Its two exported
 workflows, `paper-proof.yml` and `paper-publish.yml` under `.github/workflows/`,
 belong to that paper. The proof area and these workflow files stay outside the
-template and frozen publisher manifests. The namespaced `lean/engineering/`
-tool selection is also paper-owned; it does not replace upstream book machinery.
-See [the contribution guide](CONTRIBUTE.md).
+template and frozen publisher manifests. See [the contribution guide](CONTRIBUTE.md).
 
 No other root entry is allowed. Git administrative data and ignored local
 build/dependency directories are working files, not a fifth committed zone.
-The root Chrono Harness setup writes an ignored PR binding and local tool
-selection. Their parent directories are traversed so unregistered siblings
-and tracked copies still go through the layout check.
 The checker inspects tracked files **and unignored new files**, including files
 that are tracked despite an ignore rule. It rejects unknown empty directories
-too. A repository without `paper.json` has no selected catalog paper: no paper
-record or public book is required. The pinned upstream `example-monograph`
-and `example-primer` books remain available for local reference. List each
-present reference in `site.toml [books].hide`. The legacy `"example-*"`
-pattern also works when the selected slug does not begin with `example-`.
-Fill preserves the references, sets their exact hide entries, and publishes
-only the selected book. Without an installed target registry, check also
-rejects proof-area and proof-workflow additions. Installing the standalone
-harness leaves the catalog unselected and its target registry empty.
-`check --complete` requires a selected paper.
+too. A repository without `paper.json` is an unfilled template: no paper record
+or book is required, but examples and debris are still forbidden. Its README
+links to this contract; `fill` replaces it with the selected paper's front.
 
 ## Ownership and generated front
 
@@ -72,8 +56,7 @@ guide against its generator. The guide supplies site and per-language reading
 links, source slides and visualizations, comparison/status links and this zone
 map. The catalog prefix retains title, original authors, abstract, DOI, licence,
 Mathesis page and public formalization status. `mathesis front` refreshes only
-the selected paper's generated front. Install and update migrations preserve
-the README in a host without `paper.json`. Zenodo preparation exports the original catalog prefix,
+the generated front. Zenodo preparation exports the original catalog prefix,
 so the frozen upload bytes continue to match the catalog manifest.
 
 With mapped results, keep exactly one comparison record. Markdown uses one row
@@ -103,19 +86,20 @@ The proof harness allows up to 32 MiB for `lean/targets.json`.
 Paper repositories upgrade with **`tbook template update`**, never by git-merging
 the template. Upstream `docs/UPGRADING.md` §1 and `TemplateConfig.protects` /
 `plan_update` in `tools/tbook/template.py` exclude repository-owned `books/`
-from synchronization. The restored example directories therefore remain the
-pinned local fixtures while template and layer machinery updates proceed.
-Updates also preserve the layout of existing papers without the references.
+from synchronization. Consequently deleting upstream example books is safe:
+future template/layer updates cannot restore them. The hide-examples advice
+in upstream §6 addresses git merges, which bring every template file across;
+that mechanism is not used for Mathesis papers. Tests exercise a real local
+template update to ensure an absent example remains absent.
 
-The 0.5.0 migration previews `mathesis tidy --dry-run` and refreshes the
-selected paper's front. The preview leaves repository-owned work in place.
+The 0.5.0 migration previews `mathesis tidy --dry-run` and refreshes the front;
+it does not silently remove repository-owned work during a template update.
 Run `mathesis tidy --apply` once to move violations into a newly created archive
 **outside** the repository (or choose an external `--archive`). Dry-run writes
 nothing. Both modes show the same plan. Tidy preserves the selected book and
 all paper-record files, even when they violate a rule, and reports the repairs
-their owners must make. Tidy preserves the two upstream references and reports
-layout violations for owner repair. Other extra books remain protected except
-for legacy `example-*` directories, which tidy moves to the external archive.
+their owners must make. Upstream `books/example-*` are the explicit migration
+exception: they move to the external archive. Other extra books remain protected.
 Tidy also preserves the paper's proof area and workflows and the machinery
 listed in template manifests. It never renames a
 book, changes hashes, rewrites claims or creates a review. Before archiving
@@ -136,12 +120,11 @@ The checker reads this JSON block; do not duplicate these lists in code.
   "catalog_front": ["README.md", "CHANGELOG.md", "CONTRIBUTING.md"],
   "front": ["README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "PROJECT.md", "site.toml", "trureturing.lock.json", "template.d"],
   "content": ["book.toml", "zh", "en", "figures", "viz", "films", "slides", "assets"],
-  "reference_books": ["example-monograph", "example-primer"],
   "empty_media": ["figures", "viz", "films", "slides", "assets"],
   "forbidden_directories": ["docs/project", "validation", "evidence", "artifacts", "logs", "handoffs", "run-records", "__pycache__"],
   "forbidden_filenames": ["*.log", "*.jsonl", "*.pyc", "*.tmp", "*.bak", "*.template-new", "*handoff*", "validation-*", "validation_*", "validation.*", "evidence-*", "evidence_*", "evidence.*", "run-record*", "run_record*", "one-off*", "one_off*", "prepare-*.py", "audit-*.py"],
   "built_suffixes": [".pdf", ".epub", ".pptx", ".mp4", ".mov", ".zip", ".tar", ".gz", ".tgz", ".aux", ".toc", ".synctex"],
-  "local_only": ["build", "_site", ".cache", ".venv", "node_modules", "__pycache__", ".DS_Store", ".chrono-harness/pr.json", ".chrono-harness/state/tool-selection/versions.toml", "theme/generated", "theme/slides/styles/backdrop.jpg", "theme/slides/styles/backdrop.json"],
+  "local_only": ["build", "_site", ".cache", ".venv", "node_modules", "__pycache__", ".DS_Store"],
   "size_limit": 2097152
 }
 ```

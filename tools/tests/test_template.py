@@ -27,7 +27,6 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
-from example_support import example_fixture
 from tbook import paths, template
 from tbook.template import (
     ADD, CONFLICT, KEEP, RELEASE, REMOVE, SAME, SKIP, UPDATE, Manifest, TemplateConfig, TemplateError,
@@ -131,12 +130,11 @@ def copy_real_managed(dest: Path, *, example: bool = True) -> None:
             os.symlink(os.readlink(src), dst)
         elif src.is_file():
             shutil.copy2(src, dst)
-    if example and example_fixture():
-        for rel in ("books/example-monograph/book.toml", "books/example-monograph/zh/SUMMARY.md"):
-            if (REAL_ROOT / rel).exists():
-                dst = dest / rel
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(REAL_ROOT / rel, dst)
+    for rel in ("books/example-monograph/book.toml", "books/example-monograph/zh/SUMMARY.md"):
+        if example and (REAL_ROOT / rel).exists():
+            dst = dest / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REAL_ROOT / rel, dst)
 
 
 def set_version(root: Path, version: str) -> None:
@@ -883,7 +881,7 @@ class MigrationProcessTests(TemplateFixture):
         imported = Path(notes["file"]).resolve()
         self.assertEqual(imported.parts[-4:], ("template", "tools", "tbook", "paths.py"), "the fetched template")
         self.assertFalse(imported.is_relative_to(ds.resolve()))
-        self.assertNotEqual(imported, Path(paths.__file__).resolve())
+        self.assertFalse(imported.is_relative_to(REAL_ROOT.resolve()))
         self.assertFalse(hasattr(paths, "NEW_CONST"), "this process keeps the modules it imported")
 
     def test_failing_migration(self):
@@ -1262,21 +1260,19 @@ def granted(perms: dict[str, str], scope: str) -> str:
 
 
 def release_plan_script() -> str:
-    """The Python script of release.yml's "Resolve the release" step (id: plan)."""
+    """The Python script of release.yml's "Resolve the tag" step (id: plan)."""
     text = (WORKFLOWS / "release.yml").read_text(encoding="utf-8")
     m = re.search(r"\n\s+id: plan\n.*?python3 - <<'PY'\n(.*?)\n\s*PY\n", text, re.S)
     assert m, "release.yml: the plan step's script was not found"
     return textwrap.dedent(m.group(1))
 
 
-def run_release_plan(root: Path, tag: str, *, template_repo: bool = False,
-                     preview_sha: str = "") -> tuple[int, dict[str, str], str]:
+def run_release_plan(root: Path, tag: str, *, template_repo: bool = False) -> tuple[int, dict[str, str], str]:
     """Run the plan step for ``tag`` in the repository ``root``: (exit code, step outputs, log)."""
     out = root / "build" / "github-output.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("", encoding="utf-8")
     env = dict(os.environ, TAG=tag, TEMPLATE_REPO="true" if template_repo else "false", GITHUB_OUTPUT=str(out),
-               GITHUB_EVENT_NAME="workflow_dispatch" if preview_sha else "push", GITHUB_SHA=preview_sha,
                PYTHONPATH=str(root / "tools"), TBOOK_ROOT=str(root))
     r = subprocess.run([sys.executable, "-"], input=release_plan_script(), cwd=root, env=env, capture_output=True,
                        text=True)
@@ -1309,7 +1305,8 @@ class WorkflowTests(unittest.TestCase):
 
     def test_called_workflows_get_the_permissions_they_ask_for(self):
         """A reusable workflow's token has at most what its caller's job grants; a job of the called workflow
-        that asks for more makes the whole run fail (the CI planner reads the Pages configuration)."""
+        that asks for more makes the whole run fail (template-release.yml calls ci.yml, whose build and media
+        jobs read the Pages configuration)."""
         rank = {"none": 0, "read": 1, "write": 2}
         calls = 0
         for wf in sorted(WORKFLOWS.glob("*.yml")):
@@ -1346,12 +1343,9 @@ class WorkflowTests(unittest.TestCase):
 
     def test_reader(self):
         _, jobs = read_workflow(WORKFLOWS / "pages.yml")
-        self.assertEqual(set(jobs), {"plan", "admit", "probe", "films", "build", "deploy", "coverage"})
-        self.assertEqual(jobs["deploy"]["permissions"], {"contents": "read", "deployments": "write",
-                                                      "pages": "write", "id-token": "write"})
-        self.assertEqual(jobs["probe"]["permissions"], {"contents": "read", "pages": "read"})
-        self.assertTrue(any(u.startswith("actions/upload-pages-artifact@") for u in jobs["build"]["uses"]))
-        self.assertTrue(any(u.startswith("actions/deploy-pages@") for u in jobs["deploy"]["uses"]))
+        self.assertEqual(set(jobs), {"probe", "build", "deploy"})
+        self.assertEqual(jobs["deploy"]["permissions"], {"pages": "write", "id-token": "write"})
+        self.assertTrue(any(u.startswith("actions/configure-pages@") for u in jobs["build"]["uses"]), jobs["build"]["uses"])
 
 
 class NoBooksTests(unittest.TestCase):
@@ -1374,8 +1368,9 @@ class NoBooksTests(unittest.TestCase):
         root = self.tmp / name
         root.mkdir()
         copy_real_managed(root, example=False)
-        # This empty library has its own site configuration and no mounted assets.
-        write(root / "site.toml", '[site]\nlanguages = ["zh", "en"]\n[books]\norder = []\n')
+        site = root / "site.toml"
+        site.write_text(re.sub(r"(?ms)^order\s*=\s*\[.*?\]", "order = []", site.read_text(encoding="utf-8")),
+                        encoding="utf-8")
         return root
 
     def run_ok(self, root: Path, *cmd: str) -> str:
