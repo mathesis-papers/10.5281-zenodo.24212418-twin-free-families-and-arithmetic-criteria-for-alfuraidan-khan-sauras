@@ -1,5 +1,41 @@
 # Mathesis layer changelog
 
+## [0.8.7] - 2026-12-02
+
+- Refresh the bundled native paper harness to Mathesis core `7f5206515b35c1a57609f388aa4e51fbe54191d6` and its verified official archive. Export the corrected proposition worksheet including the bilingual proposal `reading.title`, align the runnable asset and kernel acceptance checkouts, and expose authenticated same-repository location continuity through the existing delegated paper CLI. Existing author-controlled workspaces use protected owner maintenance.
+
+## [0.8.6] - 2026-12-02
+
+- Adopt books v1.31.0. The template hides its reference books, so downstream proof-only changes with no book consumers schedule zero books unit tests and browser shards.
+
+- Run pinned-core export fixtures, native regression tests and release inventory verification in the Mathesis source repository. Installed hosts build the native layout checker and check the whole tree, including additions and moves. A selected paper also runs its record, bilingual mapping and books checks. The installed proof workflow continues to own proof PR verification.
+- Keep the repository owner's README when installing or updating the layer without a selected catalog paper. The combined template ships its guide with the LaTeX note and Lean demo. Selected papers still generate their guide from the verified catalog prefix.
+
+## [0.8.5] - 2026-12-02
+
+- Restore the pinned upstream example-monograph and example-primer sources for local reference. The template and filled papers keep them hidden from publication, and standalone proof setup leaves the target registry empty.
+
+- Adopt books template v1.29.2. Recognize its locally generated theme tokens and slide backdrops during layout checks. Git-tracked output still undergoes the existing checks.
+- Allow the ignored PR binding and tool selection produced by the root Chrono Harness setup.
+
+- Connect the executable stage map and first-use instructions to the catalog's actual Rust whole-paper entry point, complete source-selection contract, V2 inventory/audit/handoff resources and one-candidate-at-a-time preparation. Distinguish the separately supplied catalog runtime from template setup and retain the paper's pinned checker, fixed proof CI and original source/proof authorities.
+
+## [0.8.4] - 2026-12-01
+
+- Fix the documented standalone setup path: an installed `lean/targets.json` now establishes layout ownership of the existing proof area, its two workflows and their required parent directories without requiring a Mathesis catalog `paper.json`. Keep catalog selection, release readiness, target/source admission, exact proof CI and eligible credit under their existing authorities; an installed empty registry remains `research_ready: false`.
+- Add a real-core native regression from the shipped template inventory through `harness-setup` and `check --layout-only`, with an optional local published-template snapshot. Cover repeat preservation of authored/source/registry/environment bytes, uninstantiated-template restrictions, unknown files, conflicts and publication boundaries; retain selected-paper behavior. Update operator instructions and the owned crate/layer version. Core 550, kernel assets, environment and Chrono tool pins are unchanged. Native and engineering-runner validation must run after rebuilding the corrected runtime; this source change alone supplies no runtime acceptance.
+- Add an ignored real engineering first-use fixture using the same template/core/native helpers and the official pinned runner installer. Require process and framed inner success, exact stream lengths/body, private Mise state/trust, correct working directory and repeat preservation. Opt in only on the template repository's existing native job with a hash-checked precompiled Mise, original evidence artifact and required positive receipt; ordinary local tests and paper-repository CI perform no new downloads. Keep 0.8.4 unreleased pending actual remote acceptance.
+
+## [0.8.3] - 2026-12-01
+
+- Pin the admitted Mathesis core `55048672a6a06975ea8b588e2d4e93f374581cda` and its verified official archive; align the runnable asset CI checkout. Lock and compare its actual exported guides, retain unchanged workflow/environment/engineering bytes, and add shared paper-registry/paper-validate preflight regression coverage without granting admission or proof credit. Earlier tests against `3e1873a…` remain historical; current-core native and CI acceptance must run separately.
+- Replace the browser-first route from 0.8.2 with ordinary Git/editor/own-AI proof PRs; browser editing and local builds are optional. Keep the bilingual entry focused on target, source, value, editable files and destination.
+- Add reusable useful-proposition and exact-proof-CI templates: complete source-faithful statements and admission before readiness, then immutable trusted inputs, proof-only scope, actual kernel evidence, named outcomes and failure repairs.
+- Explain automatic original-evidence preservation and eligible credit without repeated mathematical approval or mandatory library export. Scope shared-request instructions to their canonical route; independent paper targets use the existing Mathesis Rust harness and global pool.
+- Add native `harness-setup` and delegated `harness` commands, exact core-exported proof/publish workflows, pinned Mathlib and optional Trureturing environment resources, and the official Chrono runner-only existing-project adapter assets. Render and preflight installation before writing; preserve existing targets, proofs and owner policy on reruns.
+- Supply a complete non-credit Lean binomial smoke proposition, solution, failing starter, wrong-statement and target-weakening inputs. Add real-core setup/planner integration tests and an opt-in prepared-Linux kernel test. Machine-readable stages reference the existing source/audit/admission/discovery/proof/receipt authorities.
+- Keep the candidate at 0.8.3 and align the native crate version. The owned consistency workflow adds a separate pinned-core export/planner job; existing book checks and required-check names remain. Setup makes the pinned Rust compiler available but installs no Lean environment; kernel checks use the configured validation resource. No upstream workflow changes are needed. The native runtime must be rebuilt for these commands; release tags, live validation, publisher refresh and consumer pins remain caller-owned.
+
 ## [0.8.2] - 2026-12-01
 
 - Make browser editing the primary bilingual paper-proof contribution route. Keep local workspace preparation optional and link to the central pinned CLI setup, including full-path invocation when the binary is absent from `PATH`.
