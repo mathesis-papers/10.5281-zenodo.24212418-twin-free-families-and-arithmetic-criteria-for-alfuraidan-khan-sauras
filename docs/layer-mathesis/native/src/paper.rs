@@ -253,14 +253,15 @@ pub fn front_bytes(root: &Path) -> Result<Vec<u8>> {
 }
 pub fn front(root: &Path) -> Result<()> {
     if !root.join("paper.json").exists() {
-        return Ok(());
+        write(&safe(root, "README.md")?, format!("# Mathesis paper template\n\nOne repository for one exact Mathesis paper version. This template has no selected paper and no example books.\n\nProof support is opt-in for each paper. [Contribute a proof or enable proof CI · 提交证明或启用证明 CI]({}).\n\nThe upstream books template supplies the machinery. The Mathesis layer supplies the native publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).\n\nUse [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update` and keep preparation run records outside the repository.\n", proof::GUIDE))?;
+    } else {
+        let manifest = json(&root.join(".mathesis/generated.json"))?;
+        require(
+            hash(&catalog_bytes(root, "README.md")?) == string(&manifest["sha256"]["README.md"])?,
+            "README.md: catalog prefix hash mismatch; publisher repair required",
+        )?;
+        write(&safe(root, "README.md")?, front_bytes(root)?)?;
     }
-    let manifest = json(&root.join(".mathesis/generated.json"))?;
-    require(
-        hash(&catalog_bytes(root, "README.md")?) == string(&manifest["sha256"]["README.md"])?,
-        "README.md: catalog prefix hash mismatch; publisher repair required",
-    )?;
-    write(&safe(root, "README.md")?, front_bytes(root)?)?;
     println!("Generated README.md repository front");
     Ok(())
 }
@@ -299,13 +300,14 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
         !args.title_zh.is_empty() && work["title"] == args.title_en,
         "provide the Chinese title and the recorded English title",
     )?;
-    let book_dir = safe(root, &format!("books/{}", args.slug))?;
     require(
-        !present(&root.join("paper.json")) && !present(&book_dir),
+        !present(&root.join("paper.json")) && !present(&root.join("books").join(args.slug)),
         "paper is already populated; import a new publisher projection in a reviewed update",
     )?;
     require(
-        layout::issues(layer, root)?.is_empty(),
+        layout::issues(layer, root)?
+            .iter()
+            .all(|(n, _)| n == "books" || n.starts_with("books/example-")),
         "fill requires a clean template layout; run mathesis tidy --dry-run first",
     )?;
     let names = strings(&p.manifest["generated_paths"])?;
@@ -341,17 +343,39 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
         .iter()
         .map(|a| a["name"].clone())
         .collect();
-    let rules = layer.rules()?;
-    let references: Vec<_> = strings(&rules["reference_books"])?
-        .into_iter()
-        .filter(|slug| root.join("books").join(slug).is_dir())
-        .collect();
-    let values = value!({"SITE_BASE":format!("https://papers.trureturing.org/{}/", string(&work["repository_name"])?), "SITE_POST_BUILD":layer.hook()?, "REPOSITORY":args.repository, "SLUG":args.slug, "HIDE_BOOKS":references, "TITLE_ZH":args.title_zh,"TITLE_EN":args.title_en,"VERSION":work["current_version"].to_string(),"VERSION_NUMBER":work["current_version"],"AUTHORS":authors,"LICENSE":work["license"],"DATE":date,"WORK":work["work"],"SOURCE_TITLE":work["title"]});
+    let values = value!({"SITE_BASE":format!("https://papers.trureturing.org/{}/", string(&work["repository_name"])?), "SITE_POST_BUILD":layer.hook()?, "REPOSITORY":args.repository, "SLUG":args.slug, "TITLE_ZH":args.title_zh,"TITLE_EN":args.title_en,"VERSION":work["current_version"].to_string(),"VERSION_NUMBER":work["current_version"],"AUTHORS":authors,"LICENSE":work["license"],"DATE":date,"WORK":work["work"],"SOURCE_TITLE":work["title"]});
     let skeleton = layer.assets.join("skeleton");
     let site = render(&skeleton.join("site.toml.in"), &values)?;
     let book = render(&skeleton.join("book.toml.in"), &values)?;
     toml::from_str::<toml::Value>(&site)?;
     toml::from_str::<toml::Value>(&book)?;
+    let examples = list(&root.join("books"))?;
+    require(
+        examples.iter().all(|p| {
+            p.is_dir()
+                && !fs::symlink_metadata(p)
+                    .map(|m| m.file_type().is_symlink())
+                    .unwrap_or(true)
+                && p.file_name()
+                    .unwrap()
+                    .to_string_lossy()
+                    .starts_with("example-")
+        }),
+        "zone 2 fill refuses existing non-example content; choose an empty paper template",
+    )?;
+    if !examples.is_empty() {
+        let archive = tempfile::Builder::new()
+            .prefix("mathesis-fill-examples-")
+            .tempdir()?
+            .keep();
+        for path in examples {
+            move_path(&path, &archive.join(path.file_name().unwrap()))?;
+        }
+        println!(
+            "Moved upstream examples outside the repository: {}",
+            archive.display()
+        );
+    }
     for name in names
         .iter()
         .map(String::as_str)
@@ -362,6 +386,7 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
         fs::copy(safe(args.source, name)?, dest)?;
     }
     write(&root.join("site.toml"), site)?;
+    let book_dir = root.join("books").join(args.slug);
     fs::create_dir_all(&book_dir)?;
     write(&book_dir.join("book.toml"), book)?;
     for (lang, title) in [("zh", args.title_zh), ("en", args.title_en)] {
@@ -376,7 +401,7 @@ pub fn fill(layer: &Layer, root: &Path, args: Fill<'_>) -> Result<()> {
             format!("# Summary\n\n[{title}](README.md)\n"),
         )?;
     }
-    for name in strings(&rules["empty_media"])? {
+    for name in strings(&layer.rules()?["empty_media"])? {
         write(&book_dir.join(name).join(".gitkeep"), "")?;
     }
     write_json(

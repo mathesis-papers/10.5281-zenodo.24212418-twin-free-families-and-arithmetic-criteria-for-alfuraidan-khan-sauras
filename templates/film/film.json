@@ -1,4 +1,5 @@
 {
+  "id": "@@ID@@",
   "title": "@@TITLE_EN@@",
   "title_zh": "@@TITLE_ZH@@",
   "subject": "@@REPO@@",

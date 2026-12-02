@@ -1,15 +1,5 @@
 # Publisher and conversion pipeline
 
-For paper-owned proof contributions, use [CONTRIBUTE.md](CONTRIBUTE.md), the
-[useful-proposition admission worksheet](PROPOSITION.md) and the
-[exact-proof CI contract](PROOF_SUBMISSION.md). Owners admit complete source-bound
-targets once; contributors use Git/their own AI and a proof-only PR to that paper.
-The existing Rust harness and receipt publisher supply verification and evidence;
-Mathesis aggregates the global pool and eligible credit. Shared requests are an
-optional source for new independent paper targets; historical request-backed work
-keeps its canonical authority. The book publication/evidence gates below remain
-separate. No book-layer pin update can turn a paper receipt into a frozen GID.
-
 An existing collection may be migrated to authored reading with the catalog's
 local native collection-promotion preparation command. Mathesis layer 0.7.0 retains
 its publisher-owned `versions/vN/` snapshots using
@@ -33,7 +23,6 @@ books repository can instead install the layer:
 For the published layer use `--to mathesis-<version>` instead of `main`, or omit `--to` to
 select the newest stable layer release. A plain directory source takes its
 working tree; a git source reads a committed ref.
-The host owns its README until the publisher fills a selected catalog paper.
 
 Run the publisher adapter with explicit paper slug and titles. These are
 parameters supplied by the publisher, not placeholders to edit by hand:
@@ -51,8 +40,8 @@ bash docs/layer-mathesis/mathesis check
 `fill` verifies the existing generated manifest, imports every frozen record path
 and the manifest byte-for-byte, fills `site.toml` and `books/<slug>/book.toml`
 from `skeleton/*.in`, and creates only title headings and SUMMARYs in `zh` and
-`en`. Authors, licence, date and version come from `paper.json`. The two supported
-upstream reference books stay in `books/` and are hidden from publication. The
+`en`. Authors, licence, date and version come from `paper.json`. Upstream example
+books move to an external archive and are removed from the repository. The
 generated README preserves the hashed catalog prefix and appends the repository
 guide. See [the enforced layout](LAYOUT.md). The Chinese title
 must come from the publisher's selected metadata; if no translation is supplied,
@@ -192,9 +181,8 @@ caller's real current-paper replay and publication gates.
 Run `mathesis tidy --dry-run` then `mathesis tidy --apply` for a legacy tree;
 archive destinations must be outside the repository. Paper-sync first condenses
 the statement comparison into `.mathesis/REVIEW.md`. Tidy preserves paper-record
-bytes, the selected book and the two hidden upstream references. Run
-`mathesis front` when integration metadata or publication routes change.
-`mathesis check --layout-only` isolates the layout
+bytes and the selected book. Run `mathesis front` when integration metadata or
+publication routes change. `mathesis check --layout-only` isolates the layout
 check from unresolved upstream evidence gates. Preparation logs, validation
 dumps, handoffs, one-off scripts and builds never enter commits.
 
@@ -222,8 +210,8 @@ same exact-version text; do not schedule separate short-guide and full-story
 generations. Missing sidecars do not prevent authoring from the frozen paper.
 Mathesis maintains this academic-paper editorial policy in its own layer,
 independently of the upstream monograph style, while reusing upstream tools.
-[REQUESTS.md](REQUESTS.md) defines shared-request source registration and handoff.
-Contributors on that route develop in their own forks and send focused PRs directly
+[REQUESTS.md](REQUESTS.md) defines source registration and community handoff.
+Ordinary contributors develop in their own forks and send focused PRs directly
 to upstream trureturing `dev` under its current rules; permitted upstream
 branches are also possible. The optional Mathesis fork serves only a named
 collaboration, not a required staging merge or permanent sync/CI service. The
@@ -292,13 +280,7 @@ condition and is never guessed stale from its age.
 The existing upstream container deliberately has no compiler. When Cargo is
 absent, the launcher reuses or bootstraps an isolated toolchain under ignored
 `.cache/mathesis-rust/`; it does not alter the user's shell profile or upstream
-image. When no caller Cargo is available, each invocation restores an existing
-private installation's `CARGO_HOME`, `RUSTUP_HOME` and PATH before either the
-cached-runtime or supplied-runtime fast path. Thus subsequent native harness
-commands inherit the same Rust environment without another bootstrap. A layer
-cache miss with `MATHESIS_LAYER_NO_BUILD=1` still fails, and an explicit checker
-binary still bypasses core toolchain provisioning and compilation.
-The rustup 1.28.2 installer is downloaded over HTTPS and checked against
+image. The rustup 1.28.2 installer is downloaded over HTTPS and checked against
 host-specific SHA-256 values in the launcher, then installs Rust 1.91.1 with the
 minimal profile. Linux x86-64/ARM64 and macOS x86-64/ARM64 are supported. A C
 linker is required for a source build; unsupported hosts or unavailable build
