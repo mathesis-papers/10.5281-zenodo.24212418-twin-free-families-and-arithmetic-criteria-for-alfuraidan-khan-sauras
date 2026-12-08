@@ -1,0 +1,8 @@
+{
+  "maximum_edge_length": 20,
+  "mixed_parity_distinct_triples": 765,
+  "matrix_cases": 1530,
+  "arithmetic_factor_agreements": 1530,
+  "nonsingular_repeated_factors": 0,
+  "method": "Exact recurrence characteristic polynomials and rational gcds; minimal-polynomial comparison of every selected angle"
+}
