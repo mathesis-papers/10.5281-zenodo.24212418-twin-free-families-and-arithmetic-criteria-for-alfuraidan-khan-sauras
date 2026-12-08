@@ -1,0 +1,1219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Twin-free families and arithmetic criteria for Alfuraidan--Khan--Sauras-Altuzarra's theta-graph problems: a spectral extension of Knor--Sedlar--\v{S}krekovski},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Theta graphs; Laplacian multiplicity; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Twin-free families and arithmetic criteria for Alfuraidan--Khan--Sauras-Altuzarra's theta-graph problems: a spectral extension of Knor--Sedlar--\v{S}krekovski}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 November 2026}
+\newcommand{\mm}{\operatorname{mm}}
+\newcommand{\Th}{\Theta}
+
+
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For Problems 29 and 30 in Section 9 (p.~27) of Alfuraidan, Khan and
+Sauras-Altuzarra, \emph{Metric dimension and maximum eigenvalue multiplicity
+of graph Laplacians},\linebreak arXiv:2610.26875v1, we extend the metric-dimension
+classification of Knor, Sedlar and \v{S}krekovski (2022) with simultaneous
+spectral multiplicity criteria and twin-free separation families.
+Every eigenvalue of either Laplacian matrix of a simple theta graph has
+multiplicity at most two.
+We classify both maximum multiplicities of $\Theta_{3,3,r}$ for every
+$r\ge2$, including the twin-free Laplacian-only family
+$\Theta_{3,3,6k+4}$, $k\ge1$.
+For $\Theta_{n,n+1,n+1}$, $n\ge2$, the Laplacian equality always holds,
+whereas the signless equality holds exactly when $n$ is odd.
+For three distinct mixed-parity edge lengths at least two, every repeated
+eigenvalue is double and singular on at least two paths, giving a complete
+gcd-and-parity classification.
+Finally, pendant-path extensions of two known base graphs give connected
+twin-free infinite families in both separation directions.
+\end{abstract}
+
+\section{The family and the question}
+For a graph $G$ with adjacency matrix $A$ and diagonal degree matrix $D$, put
+$L=D-A$ and $Q=D+A$. Write $\mm_X(G)$ for the largest eigenvalue
+multiplicity of $X$, not the multiplicity of its largest eigenvalue.
+A set of vertices resolves $G$ if the distances to its members distinguish
+all vertices; $\dim(G)$ is the smallest size of such a set.
+Two distinct vertices $u,v$ are twins when
+$N(u)\setminus\{v\}=N(v)\setminus\{u\}$.
+
+Under the heading ``Open Problems'', Problem 30 of
+\cite[Section~9, p.~27]{AKS} asks ``Do there exist infinite families''
+of connected twin-free graphs for which exactly one equality holds.
+We answer this question affirmatively by constructing connected twin-free
+families for which exactly one of $\mm_L=\dim$ and $\mm_Q=\dim$ holds.
+The families $\Th_{2,2,r}$ studied in \cite[Theorem~25 and Corollary~26]{AKS}
+have twins. Here $\Th_{p,q,r}$ has three internally disjoint paths of
+\emph{edge lengths} $p,q,r$ between two terminals.
+For the metric dimension of general theta graphs see
+Knor, Sedlar and \v{S}krekovski (2022)
+\cite[arXiv version, Theorems~8 and~14, pp.~6 and~10]{KSS}; their result already
+implies the metric-dimension assertion below. We include a distance
+certificate to make the argument self-contained.
+Benakli, Froitzheim and Martinez (2025)
+\cite[Theorem~4.4, p.~11]{BFM} give a later alternative proof of that
+metric classification, using internal-vertex counts rather than edge lengths.
+The additional content is the simultaneous multiplicity classification and
+its twin-free separation consequence. A related exact formula of
+Paone and Paone (2026) \cite[Corollary~8.1, pp.~10--11]{PP}
+determines the multiplicity of the particular signless eigenvalue $2$;
+Corollary~\ref{cor:two} gives its specialization here.
+The six-periodicity at the particular eigenvalues $1,3$ also follows from
+Bahmani and Kiani \cite[Corollary~16 and Example~17, pp.~5--6]{BK}:
+insert six degree-two vertices in an edge of the long path and take
+$n=6$, $k=1,2$ in their reduction formula. This does not exclude a
+repeated eigenvalue elsewhere; Section~3.2 supplies that exclusion.
+Earlier theta characteristic-polynomial formulas appear in
+Liu and Lu \cite[Proposition~2.6 and equations (2.1), (2.3)]{LL},
+with internal-vertex parameters $(r-1,2,2)$.
+For Problem~29 we also give a uniform multiplicity bound, the adjacent-length
+classification, and arithmetic criteria for distinct mixed-parity lengths.
+These extend the spectral classification beyond the initial subfamily without
+changing the known metric-dimension classification.
+
+\begin{theorem}\label{thm:main}
+Let $k\geq1$, $r=6k+4$, and $G=\Th_{3,3,r}$. Then $G$ is connected and
+twin-free, $|V(G)|=r+5$, and
+\[
+ \dim(G)=\mm_L(G)=2,\qquad \mm_Q(G)=1.
+\]
+More precisely, the eigenvalues $1$ and $3$ of $L$ each have multiplicity
+two and all other eigenvalues of $L$ are simple; every eigenvalue of $Q$
+is simple. Consequently these graphs answer Problem 30 in the
+Laplacian-equality direction.
+\end{theorem}
+
+\section{Geometry and a resolving pair}
+Label the short paths $u,a,b,v$ and $u,c,d,v$, and the long path
+$y_0,y_1,\ldots,y_r$, where $y_0=u$, $y_r=v$.
+Connectivity and the order count follow immediately.
+Every cycle uses two complete terminal-to-terminal paths, so its length is
+$6$ or $r+3$. Thus there are no triangles or quadrilaterals.
+Every vertex has degree at least two. Adjacent twins would have a common
+third neighbor and give a triangle; nonadjacent twins would have two
+common neighbors and give a quadrilateral. Hence $G$ is twin-free.
+
+The distance pairs to $(a,y_1)$ at the six named short-path vertices are
+\[
+\begin{array}{c|rrrrrr}
+ x&u&v&a&b&c&d\\\hline
+ (d(x,a),d(x,y_1))&(1,1)&(2,4)&(0,2)&(1,3)&(2,2)&(3,3).
+\end{array}
+\]
+For $1\leq j\leq r-1$ the pair at $y_j$ is
+\begin{equation}\label{eq:distance}
+ \bigl(\min(j+1,r-j+2),\ \min(j-1,r-j+4)\bigr).
+\end{equation}
+Indeed a path from $y_j$ to $a$ must first reach a terminal, giving
+the two candidate lengths $j+1,r-j+2$. A path to $y_1$ either stays
+on the long path or uses a short terminal-to-terminal path of length
+three, giving $j-1,r-j+4$.
+The displayed six pairs follow by the same terminal-path comparison.
+
+Write $r=2h$, so $h\geq5$. Formula \eqref{eq:distance} becomes
+\[
+\begin{cases}
+ (j+1,j-1),&1\leq j\leq h,\\
+ (h+1,h),&j=h+1,\\
+ (h,h+1),&j=h+2,\\
+ (2h-j+2,2h-j+4),&h+3\leq j\leq 2h-1.
+\end{cases}
+\]
+The coordinate differences are respectively $2,1,-1,-2$.
+Each outer range is injective. The middle pairs have coordinates at
+least five, so they are distinct from the six listed pairs.
+With first minus second, the six listed differences are
+$0,-2,-2,-2,0,0$. Thus no listed pair has difference $2$; the listed pairs of difference
+$-2$ are $(2,4),(0,2),(1,3)$, whereas the descending long-path pairs
+have first coordinate at least three. There are no collisions.
+The pair $(a,y_1)$ therefore resolves $G$.
+No single vertex resolves $G$: if distances to a vertex were injective,
+a vertex of degree three could have at most two neighbors. Indeed, each
+neighbor's distance differs from its own by at most one; equality is
+excluded by injectivity, leaving only the values one less and one greater.
+This is a contradiction. Hence $\dim(G)=2$.
+
+\section{The spectral recurrence}
+Treat both matrices at once as $M_e=D-eA$, with $e=1$ for $L$ and
+$e=-1$ for $Q$. For an eigenvalue $\lambda$, put $t=e(2-\lambda)$.
+Swapping the two short paths is an involution commuting with $M_e$.
+The antisymmetric subspace consists of vectors zero on the terminals
+and the long path, with values $(B,C)$ on $(a,b)$ and $(-B,-C)$ on
+$(c,d)$. Its matrix is
+\[
+ \begin{pmatrix}2&-e\\-e&2\end{pmatrix}.
+\]
+Its eigenvalues are $1,3$, each simple, corresponding to $t=1,-1$.
+It remains to bound multiplicities in the symmetric subspace.
+
+For a symmetric eigenvector use values $A,D_0$ at $u,v$, values $B,C$
+on each short path, and values $Y_j$ on the long path. The eigenvalue
+equations are exactly
+\begin{align}
+ tB&=A+C,&tC&=B+D_0,\label{eq:short}\\
+ Y_0&=A,&Y_r&=D_0,\nonumber\\
+ Y_1&=(t+e)A-2B,&Y_{r-1}&=(t+e)D_0-2C,\label{eq:ends}\\
+ Y_{j+1}&=tY_j-Y_{j-1}&&(1\leq j\leq r-1).\label{eq:rec}
+\end{align}
+These equations also suffice for an eigenvector, by checking each
+degree-two row and the two terminal rows.
+
+\subsection{The parameters \texorpdfstring{$t=1,-1$}{t = 1, -1}}
+At $t=1$ the sequence determined by $(Y_0,Y_1)=(A,s)$ is
+\[
+ A,s,s-A,-A,-s,A-s,A,s,\ldots;
+\]
+at $t=-1$ it is
+\[
+ A,s,-A-s,A,s,-A-s,\ldots.
+\]
+Since $r=6k+4$, the pairs $(Y_r,Y_{r-1})$ are respectively
+$(-s,-A)$ and $(s,A)$. Substitution in \eqref{eq:short}--\eqref{eq:ends}
+gives all symmetric solutions in the following table:
+\[
+\begin{array}{cc|ccccc}
+ e&t&A&B&C&D_0&s\\\hline
+ 1&1&A&A/2&-A/2&-A&A\\
+ 1&-1&A&-A/2&-A/2&A&A\\
+ -1&1&0&0&0&0&0\\
+ -1&-1&0&0&0&0&0.
+\end{array}
+\]
+For example, for $t=1$ the short equations give $D_0=-A$ and $B-C=A$;
+the long path gives $s=A$. The two terminal equations give
+$2B=eA$ and $2C=-eA$, so $A=eA$.
+For $t=-1$ they give $D_0=A$, $B+C=-A$, $s=A$ and
+$2B=2C=(e-2)A$, hence $(e-1)A=0$.
+This proves the table, including that every listed row satisfies all
+the equations. The symmetric multiplicity is one for $L$ and zero
+for $Q$ at these parameters.
+
+\subsection{All other parameters}
+Define polynomials $p_0=1$, $p_1=t$, and
+$p_{n+1}=tp_n-p_{n-1}$ for $n\geq1$.
+Induction gives both
+\begin{equation}\label{eq:cont}
+ Y_r=p_{r-1}(t)Y_1-p_{r-2}(t)Y_0,\qquad
+ p_n(t)^2+p_{n+1}(t)^2-tp_n(t)p_{n+1}(t)=1.
+\end{equation}
+For the first identity the initial cases $r=2$ and $r=3$ follow from
+\eqref{eq:rec}; for the second the expression at $n+1$ equals that at
+$n$, and its value at $n=0$ is one.
+
+Suppose now that $q=t^2-1\ne0$. The short-path equations give
+\[
+ qB=tA+D_0,\qquad qC=A+tD_0.
+\]
+Thus $(A,D_0)$ determines $B,C,Y_1$, and then every $Y_j$.
+Writing $P=p_{r-1}(t)$ and $R=p_{r-2}(t)$, the left terminal equation
+and \eqref{eq:cont} imply
+\begin{equation}\label{eq:linear}
+ (q+2P)D_0=\bigl(P((t+e)q-2t)-Rq\bigr)A.
+\end{equation}
+We show that this is a nonzero linear relation on $(A,D_0)$.
+Otherwise
+\[
+ P=-q/2,\qquad R=-\bigl((t+e)q-2t\bigr)/2.
+\]
+Substitution in $R^2+P^2-tRP=1$ gives
+\begin{equation}\label{eq:factor}
+ (t-2e)(t^2-1)(t^2+2et-1)=0.
+\end{equation}
+More explicitly, four times the substituted expression $R^2+P^2-tRP-1$ is
+$e(t-2e)(t^2-1)(t^2+2et-1)$, which also verifies the signs.
+If $t=2e$, the recurrence gives $P=er$, incompatible with $P=-3/2$.
+The remaining possibility is $t^2+2et-1=0$. Reducing the expression
+for $R$ modulo this quadratic gives $R=e$.
+The quadratic is irreducible over $\mathbb Q$, since its roots
+$-e\pm\sqrt2$ are irrational. Hence the rational polynomial
+$p_{r-2}(t)-e$, vanishing at either root, vanishes at both.
+In particular it vanishes at $T=-e(1+\sqrt2)$, where $|T|>2$.
+But for $x>2$ the recurrence implies
+$p_{n+1}(x)>p_n(x)\geq1$ for $n\geq0$, beginning with
+$p_1(x)>p_0(x)=1$; and $p_n(-x)=(-1)^np_n(x)$.
+Since $r-2$ is even and at least two, $p_{r-2}(T)>1$, a contradiction.
+Thus \eqref{eq:linear} is nonzero. The injective endpoint map places
+the symmetric eigenspace in a line in $\mathbb R^2$, so its dimension
+is at most one.
+
+Combining the two invariant subspaces proves all spectral assertions
+of Theorem~\ref{thm:main}. In particular each of $1,3$ has one symmetric
+and one antisymmetric Laplacian eigenvector, while the signless spectrum
+has no repeated eigenvalue. The real spectral theorem ensures that
+eigenspace dimensions equal algebraic multiplicities.
+
+\begin{corollary}
+The graphs $G_k$, $k\geq1$, are pairwise nonisomorphic connected twin-free
+graphs satisfying exactly one of $\mm_L=\dim$ and $\mm_Q=\dim$.
+\end{corollary}
+\begin{proof}
+Their orders $6k+9$ are distinct, and Theorem~\ref{thm:main} gives the
+equalities and inequality.
+\end{proof}
+
+\subsection{The whole subfamily \texorpdfstring{$\Th_{3,3,r}$ for $r\geq6$}{Theta(3,3,r) for r >= 6}}
+\begin{corollary}\label{cor:all-lengths}
+For every integer $r\geq6$, $\Th_{3,3,r}$ is connected and twin-free with
+metric dimension two. Its repeated eigenvalues are exactly those in the
+following table; each listed eigenvalue has multiplicity two, and every
+other eigenvalue is simple.
+\[
+\begin{array}{c|cc|cc}
+ r\bmod6&\text{repeated in }L&\text{repeated in }Q&\mm_L&\mm_Q\\\hline
+ 0&3&1&2&2\\
+ 1&3&3&2&2\\
+ 2&\varnothing&\varnothing&1&1\\
+ 3&1,3&1,3&2&2\\
+ 4&1,3&\varnothing&2&1\\
+ 5&\varnothing&\varnothing&1&1
+\end{array}
+\]
+Thus within this subfamily, both equalities hold in residues $0,1,3$;
+neither holds in residues $2,5$; and only the Laplacian equality holds
+in residue $4$.
+\end{corollary}
+\begin{proof}
+The connectivity and twin argument applies unchanged.
+For even $r=2h\geq6$, the distance proof applies with $h\geq3$;
+the middle pairs have coordinate differences $1,-1$, absent from
+the six short-path pairs.
+If $r=2h+1\geq7$, the six short-path pairs and
+\eqref{eq:distance} remain valid. The long-path pairs are
+$(j+1,j-1)$ for $j\leq h+1$, the single pair $(h+1,h+1)$ at $j=h+2$,
+and $(2h+3-j,2h+5-j)$ for $j\geq h+3$.
+The two outer differences are $2,-2$, and the middle coordinates are
+at least four, so the middle pair differs from $(1,1),(2,2),(3,3)$.
+As before there are no collisions, and the degree-three
+argument excludes a single landmark.
+
+The nonsingular spectral proof did not need $r\equiv4\pmod6$.
+For general $r$, at $t=2e$ its incompatible values are
+$P=e^{r-1}r$ and $P=-3/2$. At the quadratic root $T$, the same growth
+argument gives $|p_{r-2}(T)|>1$, independently of parity. Thus every
+nonsingular symmetric eigenspace still has dimension at most one.
+
+For the singular cases write $s=Y_1$. The short equations reduce to
+\[
+\begin{array}{c|ccc}
+ t&D_0&C&s\\\hline
+ 1&-A&B-A&(1+e)A-2B\\
+ -1&A&-A-B&(e-1)A-2B.
+\end{array}
+\]
+Insert the periodic sequences from Section~3.1 into the two remaining
+conditions $Y_r=D_0$ and $Y_{r-1}=(t+e)D_0-2C$.
+These are two homogeneous equations in $(A,B)$.
+For $t=1$, their coefficient determinants for residues $0,1,2,4,5$
+are respectively
+\[
+8,\quad4(e+1),\quad4e,\quad4(1-e),\quad4(2-e).
+\]
+In residue $3$ the only constraint is $(2e-1)A=0$.
+For $t=-1$, residues $r\equiv0\pmod3$ give the single constraint
+$(2e+1)A=0$; residues $1,2$ have determinants
+$4(1-e),4(e+2)$ respectively.
+Every zero-determinant matrix in this list has a nonzero coefficient
+$2$ or $-2$ of $B$, so its rank is one, not zero.
+It follows that the symmetric eigenspace dimensions are
+\[
+\begin{array}{c|cc|cc}
+ r\bmod6&L:t=1&L:t=-1&Q:t=1&Q:t=-1\\\hline
+ 0&0&1&0&1\\
+ 1&0&1&1&0\\
+ 2&0&0&0&0\\
+ 3&1&1&1&1\\
+ 4&1&1&0&0\\
+ 5&0&0&0&0.
+\end{array}
+\]
+Adding the one-dimensional antisymmetric eigenspace at each singular
+parameter and using $\lambda=2-et$ proves the stated table.
+\end{proof}
+
+\begin{corollary}\label{cor:complete}
+The graphs $\Th_{3,3,r}$ are connected and twin-free for every $r\geq2$.
+Their metric dimension is three for $r=3,5$, and two otherwise.
+The spectral table in Corollary~\ref{cor:all-lengths} holds for every
+$r\geq3$. For $r=2$, the only repeated Laplacian eigenvalues are
+$3-\sqrt2,3+\sqrt2$, both double, and the signless spectrum is simple.
+Consequently exactly one equality holds precisely when
+\[
+ r=2\quad\hbox{or}\quad r\equiv4\pmod6,
+\]
+and in every such case it is the Laplacian equality.
+Both equalities hold precisely for $r\geq6$ with $r\equiv0,1,3\pmod6$.
+Neither holds in the other cases. In particular, no graph of this
+entire subfamily separates in the signless-equality direction.
+\end{corollary}
+\begin{proof}
+All cycle lengths are $6$ or $r+3$, so the twin-freeness argument
+applies for $r\geq2$. The exceptional metric dimensions and all
+remaining metric dimensions follow from
+\cite[arXiv version, Theorems~8 and~14]{KSS}, with edge-length parameters
+$(3,3,r)$: the exceptional multisets are exactly $(3,3,3)$ and $(3,3,5)$.
+For completeness, the distance pairs to $(a,y_1)$ for $r=2$, in vertex
+order $(u,v,a,b,c,d,y_1)$, are
+\[
+(1,1),(2,1),(0,2),(1,2),(2,2),(3,2),(2,0).
+\]
+For $r=4$, in order $(u,v,a,b,c,d,y_1,y_2,y_3)$, they are
+\[
+(1,1),(2,3),(0,2),(1,3),(2,2),(3,3),(2,0),(3,1),(3,2).
+\]
+Each list is injective. The same degree-three obstruction excludes
+metric dimension one.
+
+For all $r\geq3$, the nonsingular spectral argument still applies:
+at $t=2e$ one has $P=e^{r-1}r\ne-3/2$; at the large quadratic conjugate
+one has $|p_{r-2}(T)|>1$, since $r-2\geq1$.
+The singular systems depend only on $r$ modulo six.
+This proves the asserted table also for $r=3,4,5$.
+At $r=2$, direct expansion of $\det(zI-L)$ and $\det(zI-Q)$ gives
+\begin{align*}
+ \chi_L(z)&=z(z-1)(z-3)(z^2-6z+7)^2,\\
+ \chi_Q(z)&=(z-1)(z-3)(z^2-4z+1)(z^3-8z^2+17z-8).
+\end{align*}
+This length-two graph is already the second graph in
+\cite[Table~2, p.~23]{AKS}, under the relabeling
+$(u,v,a,b,c,d,y_1)\mapsto(1,4,2,3,6,5,7)$; its aggregate values
+$(\dim,\mm_L,\mm_Q)=(2,2,1)$ are recorded there.
+The quadratic in $\chi_L$ has roots $3\pm\sqrt2$, distinct from $0,1,3$.
+The two nonlinear factors of $\chi_Q$ have discriminants $12$ and $316$,
+respectively; the remainder of the cubic modulo the quadratic is $-4$,
+and neither factor vanishes at $1$ or $3$.
+Thus $\chi_Q$ is squarefree. Comparing the resulting maxima with the
+metric dimensions proves all equality assertions.
+\end{proof}
+
+\begin{corollary}[A specialization of Paone--Paone (2026)]\label{cor:two}
+For every $r\geq2$,
+\[
+ \operatorname{mult}_{Q(\Th_{3,3,r})}(2)
+ =\begin{cases}1,&r\equiv1\pmod4,\\0,&\text{otherwise}.\end{cases}
+\]
+This is the $(3,3,r)$ instance of \cite[Corollary~8.1]{PP}.
+\end{corollary}
+\begin{proof}
+Put $e=-1,t=0$ in \eqref{eq:short}--\eqref{eq:rec}.
+Then $C=-A$, $B=-D_0$, $s=Y_1=-A+2D_0$, and the long-path
+sequence is $A,s,-A,-s,\ldots$.
+For $r\equiv0,1,2,3\pmod4$, the two remaining endpoint equations
+reduce respectively to
+\[
+\begin{array}{c|cc}
+r\bmod4&\multicolumn{2}{c}{\text{endpoint conditions}}\\\hline
+0&D_0=A&-s=A\\
+1&D_0=s&A=-D_0+2A\\
+2&D_0=-A&s=3A\\
+3&D_0=-s&-A=-D_0+2A
+\end{array}
+\]
+Using $s=-A+2D_0$ leaves a one-dimensional solution space only
+in residue one, and the zero space in the other three residues.
+The antisymmetric subspace has eigenvalues $1,3$, not $2$.
+\end{proof}
+
+\section{A uniform bound and adjacent lengths}\label{pg:sec:uniform}
+Let $G=\Theta_{a,b,c}$ consist of three internally disjoint paths between
+terminals $u,v$, with edge lengths $1\leq a\leq b\leq c$ and $b\geq2$.
+The last condition makes $G$ simple; its order is $a+b+c-1$.
+Write $M_e=D-eA$, where $e=1$ gives $L$ and $e=-1$ gives $Q$.
+The maximum eigenvalue multiplicity is denoted by $\operatorname{mm}_{M_e}$.
+Problem 29 of \cite[Section 9, p.~27]{AKS} asks which theta graphs have
+$\operatorname{mm}_L=\dim G$ and, separately, $\operatorname{mm}_Q=\dim G$.
+Here $\dim G$ is the minimum cardinality of a resolving set of vertices.
+The metric-dimension classification is known \cite[Theorems 8 and 14]{KSS}.
+The uniform bound reduces these equalities to the existence of a repeated
+eigenvalue outside the two metric exceptions. Theta characteristic-polynomial formulas
+already appear in \cite[Proposition 2.6 and equations (2.1), (2.3)]{LL};
+the recurrence below is used to track eigenspace dimensions at singular parameters.
+Circuit-rank bounds for even integer eigenvalues of $L$ and $Q$ are developed
+in \cite[Theorem 1.1]{Batal}; here the recurrence treats every real spectral
+parameter on a theta graph.
+
+\begin{theorem}\label{pg:thm:bound}
+Every eigenvalue of either $L(\Theta_{a,b,c})$ or $Q(\Theta_{a,b,c})$
+has multiplicity at most two.
+\end{theorem}
+\begin{proof}
+Fix $e\in\{1,-1\}$ and an eigenvalue $\lambda$, and put $t=e(2-\lambda)$.
+Let $U,V$ be the eigenvector values at $u,v$ and $s_i$ its value at the first
+vertex after $u$ on path $i$, whose length is $\ell_i\in\{a,b,c\}$.
+For a direct edge $\ell_i=1$, set $s_i=V$.
+Define $p_{-1}=0$, $p_0=1$, and $p_{j+1}=tp_j-p_{j-1}$ for $j\geq0$.
+The interior row equations are $x_{j+1}=tx_j-x_{j-1}$, so
+\begin{equation}\label{pg:eq:end}
+ V=p_{\ell_i-1}s_i-p_{\ell_i-2}U,
+ \qquad \sum_{i=1}^3s_i=(t+e)U.
+\end{equation}
+The analogous terminal equation at $v$ says that the sum of its three neighboring
+values is $(t+e)V$. The five values $U,V,s_1,s_2,s_3$ determine the entire vector.
+Call a path singular when $p_{\ell_i-1}(t)=0$, and let $h$ count these paths.
+
+If $h=0$, equation~\eqref{pg:eq:end} determines every $s_i$ from $U,V$;
+the eigenspace therefore has dimension at most two.
+
+For a singular path, $\ell_i\geq2$ and
+$t=2\cos(k\pi/\ell_i)$ for some $1\leq k<\ell_i$.
+This follows from
+$p_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$, proved by the same recurrence.
+Put $\sigma_i=-p_{\ell_i-2}(t)\in\{1,-1\}$.
+Its endpoint constraint is $V=\sigma_i U$, and its last interior value is
+\begin{equation}\label{pg:eq:last}
+ x_{\ell_i-1}=\sigma_i(tU-s_i).
+\end{equation}
+For $\ell_i\geq3$ this uses
+$p_{\ell_i-3}=tp_{\ell_i-2}$; when $\ell_i=2$, singularity gives $t=0$
+and the formula holds directly.
+
+Suppose $h=1$ or $2$ and the singular signs agree.
+The endpoint constraint leaves $U$ and $h$ free values $s_i$;
+all nonsingular $s_i$ are determined. The left terminal equation in
+\eqref{pg:eq:end}, with coefficient one on each singular $s_i$, removes one
+dimension. Thus the eigenspace has dimension at most $h\leq2$.
+If two singular signs differ, $U=V=0$, all nonsingular paths vanish,
+and the left terminal equation leaves at most one dimension when $h=2$.
+
+It remains to treat $h=3$. If the signs differ, $U=V=0$ and the two
+terminal equations become
+$\sum_i s_i=\sum_i\sigma_i s_i=0$.
+The two rows are independent, leaving dimension one.
+If all signs equal $\sigma$, then $V=\sigma U$ and
+\eqref{pg:eq:last} gives
+\[
+ \sigma(3tU-\textstyle\sum_i s_i)=(t+e)\sigma U.
+\]
+Together with $\sum_i s_i=(t+e)U$, this implies $(t-2e)U=0$.
+Singularity forces $-2<t<2$, so $U=V=0$. Only $\sum_i s_i=0$
+remains, giving dimension two. This exhausts all cases.
+Both matrices are real symmetric, so algebraic and geometric multiplicities agree.
+\end{proof}
+
+\begin{corollary}\label{pg:cor:metric}
+Neither $\Theta_{m,m,m}$ nor $\Theta_{m,m,m+2}$, for $m\geq2$,
+satisfies either equality in Problem 29. Every other simple theta graph satisfies
+the $L$ equality exactly when $L$ has a repeated eigenvalue, and the same holds
+for $Q$. Moreover,
+$\operatorname{mm}_L(\Theta_{m,m,m})=\operatorname{mm}_Q(\Theta_{m,m,m})=2$.
+\end{corollary}
+\begin{proof}
+Theorems 8 and 14 of \cite{KSS} give metric dimension three precisely for
+the two displayed families and two otherwise. Apply Theorem~\ref{pg:thm:bound}.
+For three equal lengths, take any $t=2\cos(k\pi/m)$ with $1\leq k<m$.
+All three singular signs agree, and the last case of the proof supplies a
+two-dimensional eigenspace for either matrix.
+\end{proof}
+
+\section{An exact determinant test}
+Set $P_i=p_{\ell_i-1}$, $R_i=p_{\ell_i-2}$, and $H=P_1P_2P_3$.
+For nonsingular paths the value at the neighbor of $v$ along that path is
+$(U+R_iV)/P_i$, by the identity
+$p_j^2-p_{j-1}p_{j+1}=1$ (induction on $j$).
+Thus the endpoint Schur complement has diagonal
+$t+e-\sum_iR_i/P_i$ and off-diagonal $-\sum_i1/P_i$.
+Define polynomials
+\[
+ B_e=(t+e)H-\sum_iR_i\prod_{j\ne i}P_j,
+ \qquad C=\sum_i\prod_{j\ne i}P_j.
+\]
+Schur complementation of the three interior path blocks gives
+\begin{equation}\label{pg:eq:det}
+ F_e(t)=\det\bigl(tI+e(D-2I)-A\bigr)=\frac{B_e(t)^2-C(t)^2}{H(t)}.
+\end{equation}
+The identity holds first where $H\ne0$. Clearing the denominator gives a
+polynomial identity, so the quotient is exact and determines $F_e$ also at
+zeros of $H$. A direct edge has $P_i=1,R_i=0$ and contributes one to the
+off-diagonal sum, as required.
+Since $M_e-\lambda I=e(tI+e(D-2I)-A)$, the roots have the same
+multiplicities under $\lambda=2-et$.
+Consequently, outside the two metric exceptions, either desired equality is
+decided by $\deg\gcd(F_e,F_e')>0$.
+This is an exact test for each triple, not an elimination of the path-length
+parameters into congruence classes.
+
+For comparison with the singular cases, if $H(t)\ne0$, multiplicity two
+requires both endpoint rows to vanish:
+\[
+ t+e=\sum_i R_i/P_i,\qquad \sum_i1/P_i=0.
+\]
+The arithmetic criteria in Section~\ref{ar:sec:criterion} determine these
+collisions for distinct mixed-parity lengths at least two. Repeated lengths
+require separate analysis, as the adjacent-length family shows.
+
+\section{An adjacent-length family}
+\begin{theorem}\label{pg:thm:adjacent}
+For every $n\geq2$, let $G_n=\Theta_{n,n+1,n+1}$. Then
+\[
+ \dim G_n=\operatorname{mm}_L(G_n)=2,\qquad
+ \operatorname{mm}_Q(G_n)=
+ \begin{cases}1,&n\text{ even},\\2,&n\text{ odd}.\end{cases}
+\]
+The repeated Laplacian eigenvalues are exactly $2-t$ for the $n$ roots of
+$p_n(t)+2p_{n-1}(t)$, each double. For odd $n$ the only repeated signless
+eigenvalue is $2$, also double.
+\end{theorem}
+\begin{proof}
+Write $z=p_n(t)$, $w=p_{n-1}(t)$. Consecutive continuants have no common
+root: the recurrence would propagate one to $p_0=1$. The invariant is
+$z^2+w^2-tzw=1$. Substitution in \eqref{pg:eq:det} gives
+\[
+ F_e=\frac{(z^2+ewz-2w^2)^2-(z+2w)^2}{w}.
+\]
+For $e=1$, factor $z^2+wz-2w^2=(z+2w)(z-w)$ and use
+$(z-w)^2-1=(t-2)zw$ to obtain the polynomial identity
+\begin{equation}\label{pg:eq:adjacent-L}
+ F_1(t)=(t-2)p_n(t)\bigl(p_n(t)+2p_{n-1}(t)\bigr)^2.
+\end{equation}
+The polynomial $p_n+2p_{n-1}$ is the characteristic polynomial of the
+$n\times n$ real symmetric tridiagonal matrix with off-diagonal entries one
+and diagonal $(-2,0,\ldots,0)$, by expansion of its endpoint minors.
+An eigenvector's first coordinate determines all its coordinates and cannot
+vanish, so this matrix has simple real spectrum.
+The polynomial shares no root with $z$ or $w$, by coprimality, and its value
+at $2$ is $3n+1\ne0$. Since $p_n$ has simple roots in $(-2,2)$,
+\eqref{pg:eq:adjacent-L} proves the full Laplacian assertion.
+
+For $Q$, consider first $wz\ne0$. A double eigenvalue would make both
+endpoint rows zero. The off-diagonal condition is
+$1/w+2/z=0$, so $z=-2w$. The other condition would then be
+\[
+ t+e=\frac{p_{n-2}}{w}+\frac{2w}{z}=(t+2)-1=t+1,
+\]
+which is impossible for $e=-1$.
+At a root of $w$, only the length-$n$ path is singular, so the proof of
+Theorem~\ref{pg:thm:bound} gives multiplicity at most one.
+At a root of $z$, the two longer paths are singular. Here $w^2=1$,
+$p_{n-2}=tw$, and their common endpoint sign is $\rho=-w$.
+Thus $V=\rho U$ and the initial value on the shorter path is $(t-1)U$.
+Let $S$ be the sum of the initial values on the longer paths. The left
+terminal equation gives $S=(e+1)U$. Their last interior values have sum
+$\rho(2tU-S)$, and the shorter path contributes $\rho(t-1)U$ at the right
+terminal. That terminal equation therefore reduces to
+$(t-e-1)U=0$.
+For $e=-1$ this is $tU=0$. If $t\ne0$, then $U=V=0$ and $S=0$,
+leaving one free difference of the two longer-path values.
+If $t=0$, both terminal equations impose the same single relation on
+$U$ and those two values, giving dimension two.
+Finally $p_n(0)=0$ precisely for odd $n$, and $\lambda=2+t$ for $Q$.
+This proves the signless assertion. The multiset $\{n,n+1,n+1\}$ belongs
+to neither metric exception in \cite{KSS}, so its metric dimension is two.
+\end{proof}
+The case $n=2$ is the graph already listed in \cite[Table 2, row 2, p.~23]{AKS};
+the formulas above cover every adjacent-length triple in this family.
+For even $n\geq4$, its cycle lengths $2n+1,2n+2$ exclude triangles and
+quadrilaterals, and minimum degree two then excludes both kinds of twins.
+These even members form an infinite twin-free family with only the Laplacian
+equality; their orders $3n+1$ distinguish them.
+
+
+\section{Arithmetic criteria for distinct mixed-parity lengths}\label{ar:sec:criterion}
+Let $G=\Theta_{\ell_1,\ell_2,\ell_3}$ consist of three internally disjoint paths
+with common terminals $u,v$. Unless explicitly stated otherwise, every
+$\ell_i\ge2$ and lengths count edges. Put $M_e=D-eA$, with $e=1$ for the
+Laplacian $L$ and $e=-1$ for the signless Laplacian $Q$, and use
+$t=e(2-\lambda)$. Define
+\[
+p_{-1}=0,\qquad p_0=1,\qquad p_{j+1}=tp_j-p_{j-1}.
+\]
+A path of length $\ell$ is \emph{singular at $t$} if
+$p_{\ell-1}(t)=0$. Thus $t$ is an eigenvalue of its interior path adjacency
+matrix with zero endpoint values. Every singular parameter has the unique form
+\[
+t=2\cos(\pi k/d),\qquad 1\le k<d,\quad \gcd(k,d)=1,
+\]
+and that path is singular exactly when $d\mid\ell$.
+
+The metric dimension is three precisely for $\Theta_{m,m,m}$ and
+$\Theta_{m,m,m+2}$, $m\ge2$, and two otherwise
+\cite[Theorems 8 and 14, pp.~6 and 10]{KSS}. In particular, it is two for
+three distinct lengths. Characteristic-polynomial formulas for theta
+Laplacians appear in \cite[Proposition 2.6, pp.~3--4]{LL}; their parameters
+count interior vertices. The following criterion resolves the multiplicity
+question at singular parameters directly from the endpoint equations.
+
+\begin{theorem}\label{ar:thm:criterion}
+Fix $t=2\cos(\pi k/d)$ in reduced form as above. Let
+$I=\{i:d\mid\ell_i\}$ and, for $i\in I$, put
+$\sigma_i=(-1)^{k\ell_i/d}$. Suppose $I\ne\varnothing$.
+The eigenvalue $\lambda=2-et$ of $M_e$ has multiplicity two exactly in one
+of the following cases:
+\begin{enumerate}
+\item $|I|=3$ and all three $\sigma_i$ agree;
+\item $I=\{i,j\}$, $\sigma_i=\sigma_j=\sigma$, and, writing $c$ for the
+remaining path length,
+\begin{equation}\label{ar:eq:arithmetic}
+d\mid(c-1),\qquad (-1)^{k(c-1)/d}=e\sigma.
+\end{equation}
+\end{enumerate}
+At every other singular parameter its multiplicity is at most one.
+Every eigenvalue of either matrix, singular or not, has multiplicity at most two.
+\end{theorem}
+
+\begin{proof}
+Write $U,V$ for the endpoint values of an eigenvector, and $s_i$ for its value
+at the first vertex of path $i$ after $u$. The interior recurrence is
+$x_{j+1}=tx_j-x_{j-1}$, so
+\begin{equation}\label{ar:eq:initial}
+V=p_{\ell_i-1}s_i-p_{\ell_i-2}U,
+\qquad \sum_i s_i=(t+e)U.
+\end{equation}
+There is the corresponding terminal equation at $v$. These initial values
+determine the entire vector. The identity
+$p_j(2\cos\theta)=\sin((j+1)\theta)/\sin\theta$ follows by induction.
+For a singular path, with $m=k\ell_i/d$, it gives
+$p_{\ell_i-2}=(-1)^{m+1}=-\sigma_i$ and hence
+\begin{equation}\label{ar:eq:singular}
+V=\sigma_iU,\qquad x_{\ell_i-1}=\sigma_i(tU-s_i).
+\end{equation}
+The second formula follows by applying the recurrence to the last interior
+vertex; for $\ell_i=2$, singularity gives $t=0$ and the same formula holds.
+
+If there are no singular paths, the three $s_i$ are determined by $U,V$,
+giving dimension at most two. With one singular path there are initially
+two free values, $U$ and that path's $s_i$; the equation at $u$ removes one.
+With two singular paths of different signs, $U=V=0$ and the nonsingular path
+vanishes. The two terminal equations have independent rows $(1,1)$ and
+$(\sigma_i,\sigma_j)$, so the eigenspace is zero.
+
+For three singular paths with different signs, the two independent terminal
+equations on the $s_i$ give dimension one. If all three signs equal
+$\sigma$, the two terminal equations reduce to
+\[
+\sum_i s_i=(t+e)U,\qquad
+3tU-\sum_i s_i=(t+e)U.
+\]
+Thus $(t-2e)U=0$. Since $-2<t<2$, we have $U=V=0$, and
+$\sum_i s_i=0$ leaves exactly two dimensions.
+
+It remains to consider two singular paths of common sign $\sigma$ and the
+third, nonsingular, path of length $c$. Put
+$P=p_{c-1}(t)$, $R=p_{c-2}(t)$ and $z=(R+\sigma)/P$.
+On the nonsingular path, the first and last interior values are respectively
+$zU$ and $\sigma zU$. To see the latter, solve the recurrence in both
+directions: the last value is $(U+RV)/P$ and $V=\sigma U$.
+If $S$ is the sum of the two singular initial values, the terminal equations are
+\[
+S+zU=(t+e)U,\qquad 2tU-S+zU=(t+e)U.
+\]
+They are equivalent to the first equation and $(z-e)U=0$.
+Consequently the eigenspace has dimension two precisely when $z=e$, and
+otherwise dimension one.
+
+The continuant invariant
+\begin{equation}\label{ar:eq:invariant}
+P^2+R^2-tPR=1
+\end{equation}
+follows by induction from the recurrence. If $R+\sigma=eP$, substituting
+$P=e(R+\sigma)$ in \eqref{ar:eq:invariant} gives
+$(2-et)R(R+\sigma)=0$. Here $2-et\ne0$ and $R+\sigma=eP\ne0$.
+It follows that $R=0$ and $P=e\sigma$. Conversely these two conditions
+give $z=e$. The trigonometric formula identifies $R=0$ with
+$d\mid(c-1)$ and then gives $P=(-1)^{k(c-1)/d}$, proving
+\eqref{ar:eq:arithmetic}. All dimensions are at most two. Both matrices are
+real symmetric, so their algebraic and geometric multiplicities agree.
+\end{proof}
+
+\section{Excluding nonsingular repetitions}
+\begin{lemma}\label{ar:lem:regular}
+If $\ell_1,\ell_2,\ell_3\ge2$ are pairwise distinct, every repeated eigenvalue
+of either matrix is singular on at least two paths.
+\end{lemma}
+\begin{proof}
+Write the lengths as $a,b,c$. At a nonsingular repeated parameter,
+the endpoint equations on the two free endpoint values must both vanish:
+\begin{equation}\label{ar:eq:regular}
+\sum_{\ell\in\{a,b,c\}}\frac1{p_{\ell-1}}=0,\qquad
+\sum_{\ell\in\{a,b,c\}}\frac{p_{\ell-2}}{p_{\ell-1}}=t+e.
+\end{equation}
+For $t\ge2$, the first sum has positive terms. At $t=-2$, the second
+equation gives $1/a+1/b+1/c=1+e$, impossible because its left side
+lies strictly between $0$ and $2$.
+
+For $t\ne\pm2$, put $t=z+z^{-1}$, where $z\ne0,\pm1$.
+Nonsingularity is $z^{2\ell}\ne1$ for every length. The recurrence gives
+\[
+\frac{p_{\ell-2}+1}{p_{\ell-1}}
+=z^{-1}+\frac{z-z^{-1}}{z^\ell+1},\qquad
+\frac{p_{\ell-2}-1}{p_{\ell-1}}
+=z^{-1}-\frac{z-z^{-1}}{z^\ell-1}.
+\]
+Consequently \eqref{ar:eq:regular} implies
+\[
+\sum_\ell\frac1{z^\ell+1}=q,\qquad
+\sum_\ell\frac1{z^\ell-1}=-q,\qquad q=\frac{z+2e}{z+e}.
+\]
+Let $S_1=z^a+z^b+z^c$, $S_2=z^{a+b}+z^{a+c}+z^{b+c}$ and
+$S_3=z^{a+b+c}$. Clearing the two denominators gives
+\[
+S_2+2S_1+3=q(S_3+S_2+S_1+1),\qquad
+S_2-2S_1+3=-q(S_3-S_2+S_1-1).
+\]
+Adding and subtracting yields $S_2=1+2ez$ and
+$S_1=(1+2e/z)S_3$. Equivalently,
+\begin{equation}\label{ar:eq:sparse}
+f_e(z)=f_e(z^{-1})=0,\qquad
+f_e(X)=X^{a+b}+X^{a+c}+X^{b+c}-2eX-1.
+\end{equation}
+
+Suppose first that $t<-2$ and put $z=-x$, $x>1$. The magnitudes satisfy
+\[
+|p_{\ell-1}(t)|=\frac{\sinh(\ell\log x)}{\sinh(\log x)}.
+\]
+They increase strictly with $\ell$, and their signs alternate with $\ell$.
+The three signs cannot all agree. The first equation
+in \eqref{ar:eq:regular} forces the length of exceptional parity to be
+strictly shortest: otherwise its reciprocal magnitude is smaller than at
+least one of the two terms of the opposite sign. Relabel so that
+$a<b\le c$, with $b,c$ of parity opposite to $a$.
+Put $N=b+c$, $A_0=a+b$ and $B_0=a+c$. Then $N$ is even, $A_0,B_0$ are odd and
+$1<A_0\le B_0<N$. Evaluating \eqref{ar:eq:sparse} at $-x$ and $-x^{-1}$ and
+adding after multiplication of the second equation by $x^N$ gives
+\[
+2e(x+x^{N-1})=(x^{A_0}+x^{N-A_0})+(x^{B_0}+x^{N-B_0}).
+\]
+The right side is positive, so $e=1$. Strict convexity of
+$s\mapsto x^s+x^{N-s}$ on $[1,N-1]$ shows that each parenthesis is at
+most $x+x^{N-1}$, with equality only at the endpoints. Since $A_0,B_0>1$,
+we obtain $A_0=B_0=N-1$, or $b=c=a+1$, contrary to distinctness.
+
+We next show that a repeated parameter cannot be nonsingular inside
+$(-2,2)$. It is an eigenvalue of the integer symmetric matrix
+$A-e(D-2I)$. Its monic minimal polynomial $m$ therefore satisfies
+$m^2\mid\det(tI+e(D-2I)-A)$. Every algebraic conjugate is another
+repeated parameter of the same graph. Singular parameters lie in
+$(-2,2)$; the preceding argument excludes every repeated parameter
+outside that interval for distinct lengths. All conjugates thus lie there.
+The monic integer polynomial $X^{\deg m}m(X+X^{-1})$ has all its roots
+on the unit circle. Kronecker's theorem \cite{Kronecker} makes each root a
+root of unity. Its bounded-coefficient argument is short: the monic
+polynomials with the $r$th powers of these roots, $r=1,2,\ldots$, have
+Galois-invariant algebraic-integer coefficients, hence integer coefficients,
+bounded by fixed binomial coefficients. Two coincide.
+The resulting permutation, followed around each cycle, gives
+$\alpha^{r^h}=\alpha^{s^h}$ for some $r<s$ and $h\ge1$.
+Hence $z$ is a root of unity.
+
+Set
+\[
+\alpha=e z^{a+b-1},\quad \beta=e z^{a+c-1},\quad
+\gamma=e z^{b+c-1},\quad \delta=-e z^{-1}.
+\]
+Equation~\eqref{ar:eq:sparse} gives $\alpha+\beta+\gamma+\delta=2$.
+The normalized rational trace of a root of unity of exact order $n$ is
+$\mu(n)/\varphi(n)$: this follows by M\"obius inversion on the sum of
+all $n$th roots. The trace has the same normalized value in a containing
+cyclotomic field by the trace tower law. For $n>1$ it is at most $1/2$,
+with equality exactly for $n=6$.
+If none of these four terms is $1$, all four must therefore be primitive
+sixth roots. When $e=1$, $\delta=-z^{-1}$ then makes $z$ a primitive
+third root, so $\alpha$ cannot be primitive sixth. When $e=-1$,
+$\delta=z^{-1}$ makes $z$ primitive sixth and $-1=z^3$; primitivity
+of $\alpha,\beta,\gamma$ would require all three pair sums
+$a+b,a+c,b+c$ to be odd, which is impossible.
+
+Thus one term is $1$. It is not $\delta$, since $z\ne\pm1$.
+After relabeling take $\alpha=1$. For any unit complex numbers
+$v_1+v_2+v_3=1$, conjugation gives
+$v_1v_2+v_1v_3+v_2v_3=v_1v_2v_3$, so their cubic is
+$(T-1)(T^2+v_1v_2v_3)$. One of the three is therefore $1$ and the
+other two are opposite. Since $\delta\ne1$, relabel to obtain
+$\alpha=\beta=1$ and $\gamma=-\delta$.
+It follows that
+$z^{a+b}=z^{a+c}=ez$ and $z^{b+c}=1$, whence
+$z^{2b}=z^{2c}=1$. Two paths are singular, contrary to the assumption.
+Theorem~\ref{ar:thm:criterion} excludes a repeated parameter singular on
+just one path, completing the proof.
+\end{proof}
+
+\begin{theorem}\label{ar:thm:complete}
+Let $2\le a<b<c$ have mixed parity, and put $d=\gcd(a,b,c)$, which is odd.
+For $e\in\{1,-1\}$, the complete list of double eigenvalues is:
+\begin{enumerate}
+\item $2-2e\cos(2\pi j/d)$ for $1\le j\le(d-1)/2$;
+\item for each unordered pair $r,s$ of lengths and remaining length $m$,
+put $g=\gcd(r,s,m-1)$ and $(u,v,w)=(r/g,s/g,(m-1)/g)$.
+Take $2-2e\cos(k\pi/g)$ for $1\le k<g$ satisfying
+\[
+k(u-v)\equiv0\pmod2,\qquad e=(-1)^{k(w-u)}.
+\]
+\end{enumerate}
+These lists are disjoint and every other eigenvalue is simple.
+In particular, if $N_e$ denotes their total number, then
+\[
+N_e=\frac{d-1}{2}+\sum_{\{r,s\}} n_e(r,s;m),
+\]
+where
+\begin{align*}
+n_+(r,s;m)&=\left\lfloor\frac{g-1}{2}\right\rfloor+
+\mathbf1_{u,v,w\text{ all odd}}\left\lfloor\frac g2\right\rfloor,\\
+n_-(r,s;m)&=\mathbf1_{u\equiv v\not\equiv w\ (\mathrm{mod}\,2)}
+\left\lfloor\frac g2\right\rfloor.
+\end{align*}
+Thus $\operatorname{mm}_{M_e}=2$ if $N_e>0$ and $1$ otherwise; the equality
+$\operatorname{mm}_{M_e}=\dim G$ holds exactly when $N_e>0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{ar:lem:regular} it suffices to list the two cases of
+Theorem~\ref{ar:thm:criterion}. At three singular paths the common divisor
+is odd; mixed parity of the length quotients forces the angle numerator
+to be even. This gives the first list. For exactly two singular paths,
+the first divisibility conditions together with $d\mid(m-1)$ give
+the angles $k\pi/g$, now allowing unreduced $k/g$; the two sign
+conditions give the displayed parity tests. The remaining path is
+nonsingular since its length is $1$ modulo the reduced denominator.
+Therefore the designated singular pair is unique and the lists are disjoint.
+Every even $k$ is allowed for $L$ and none for $Q$.
+For odd $k$, the $L$ test makes $u,v,w$ the same parity; since
+$\gcd(u,v,w)=1$, they must all be odd. The $Q$ test is
+$u\equiv v\not\equiv w\pmod2$. Counting the even and odd integers below
+$g$ gives the formulas. Metric dimension is two by \cite[Theorem 14]{KSS}.
+\end{proof}
+
+\section{Consequences and exact finite comparison}
+If all three lengths have the same parity, the theta graph is bipartite.
+Changing signs on one bipartition class conjugates $L$ to $Q$, so their
+equality behavior agrees.
+
+\begin{corollary}\label{ar:cor:two}
+Let $b\ge4$ be even and $c\ge3$ odd. For $\Theta_{2,b,c}$ a singular repeated
+eigenvalue exists exactly when $b\equiv2\pmod4$. It is $\lambda=2$, occurs
+for $L$ when $c\equiv3\pmod4$, and occurs for $Q$ when
+$c\equiv1\pmod4$. The other matrix has simple spectrum.
+\end{corollary}
+\begin{proof}
+For a repeated eigenvalue, the two singular paths must have lengths $2,b$;
+the alternative pair $b,c$ is excluded by the shifted divisibility condition,
+since its reduced denominator would have to divide $2-1=1$.
+For the pair $2,b$, the only common reduced denominator is $d=2$, $k=1$.
+Their signs are $-1$ and $(-1)^{b/2}$, so they
+agree exactly when $b\equiv2\pmod4$. The remaining sign condition is
+$(-1)^{(c-1)/2}=-e$. There are no three-singular cases because $c$ is odd,
+and Lemma~\ref{ar:lem:regular} excludes nonsingular repetitions.
+\end{proof}
+In particular, the repeated eigenvalue in the Laplacian of $\Theta_{2,3,6}$
+and in the signless Laplacian of $\Theta_{2,5,6}$ is $2$.
+Their respective triples $(\dim,\mm_L,\mm_Q)$ are $(2,2,1)$ and $(2,1,2)$.
+
+\begin{corollary}\label{ar:cor:common}
+\leavevmode\par
+Suppose the three lengths are pairwise distinct and of mixed parity.
+If $\gcd(\ell_1,\ell_2,\ell_3)>1$, then
+\[
+\operatorname{mm}_L(G)=\operatorname{mm}_Q(G)=\dim G=2.
+\]
+\end{corollary}
+\begin{proof}
+Their common divisor $g$ is odd, so $g\ge3$. Take $k=2$, $d=g$.
+All paths are singular at $t=2\cos(2\pi/g)$ and all their signs are $1$.
+Theorem~\ref{ar:thm:criterion} gives multiplicity two for both matrices and
+bounds every multiplicity by two. The distinct lengths give $\dim G=2$
+by \cite[Theorem 14]{KSS}.
+\end{proof}
+
+\subsection*{Exact finite comparison}\label{ar:sec:finite}
+The accompanying \texttt{check\_singular.py} uses exact integer
+characteristic polynomials and rational polynomial gcds. For every simple
+edge triple $1\le a\le b\le c\le12$, $b\ge2$, it compares the path formula
+below with a direct graph-matrix characteristic polynomial for each matrix.
+It isolates the repeated-root factor and its singular part by polynomial
+gcd, and compares that part with the minimal polynomials of the angles selected
+by Theorem~\ref{ar:thm:criterion}. All $704$ comparisons agree. Exhaustive
+graph distances independently determine each metric dimension.
+
+\begin{center}
+\begin{tabular}{p{0.43\textwidth}rrrr}
+\toprule
+Edge triples & Both equalities & $L$ only & $Q$ only & Neither\\
+\midrule
+All $352$ simple triples &65&57&21&209\\
+$a\ge2$ ($286$ triples)&52&49&18&167\\
+Mixed parity, distinct, $a\ge2$ ($135$ triples)&8&26&12&89\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the final row there are $43$ singular repeated $L$ eigenvalues and $21$
+singular repeated $Q$ eigenvalues, counted separately for each graph.
+There are no nonsingular repeated eigenvalues in these $135$ triples.
+The gcd formula in Theorem~\ref{ar:thm:complete} reproduces every repeated factor
+in these $135$ cases. The theorem applies to all distinct mixed-parity edge
+lengths at least two, beyond this finite comparison.
+
+For completeness, put $P_i=p_{\ell_i-1}$, $R_i=p_{\ell_i-2}$,
+$H=P_1P_2P_3$ and
+\[
+B_e=(t+e)H-\sum_iR_i\prod_{j\ne i}P_j,
+\qquad C=\sum_i\prod_{j\ne i}P_j.
+\]
+For $H\ne0$, solving the three path recurrences leaves the endpoint matrix
+with diagonal $B_e/H$ and off-diagonal $-C/H$. Its nullspace is
+two-dimensional exactly when
+\begin{equation}\label{ar:eq:remaining}
+B_e(t)=C(t)=0,\qquad H(t)\ne0.
+\end{equation}
+Schur complementation of the interior blocks gives
+\[
+F_e(t)=\det\bigl(tI+e(D-2I)-A\bigr)=\frac{B_e(t)^2-C(t)^2}{H(t)}.
+\]
+This is a polynomial identity after clearing denominators; for a direct edge
+set $P_i=1$, $R_i=0$. Thus the checker covers direct-edge triples as well.
+At $H\ne0$ the repeated-root factor is
+$\gcd(F_e,F'_e)/\gcd(F_e,F'_e,H)$, up to a nonzero constant.
+Lemma~\ref{ar:lem:regular} proves that this factor is constant for distinct
+lengths. Repeated lengths are a different case: the adjacent-length triples
+$\Theta_{n,n+1,n+1}$ can have nonsingular repetitions and are outside
+Theorem~\ref{ar:thm:complete}. For example, $\Theta_{2,3,3}$ has the Laplacian
+parameter polynomial $(t-2)(t^2-1)(t^2+2t-1)^2$; the roots of the last
+factor are nonsingular.
+
+
+\section{A rooted-path consequence in both directions}
+The restriction to $\Th_{3,3,r}$ precludes signless-only separation,
+but a different construction gives both directions of Problem~30.
+It combines the base examples in \cite[Theorems~10, 12 and Corollary~17]{AKS}
+with known rooted-product results. The one-leaf metric criterion is
+Jannesari's Theorem~2.2 \cite{J}; Feng and Wang
+\cite[Proposition~2.10, equation (5)]{FW} extend it to longer paths
+for diameter-two bases. The spectral block formula is
+Cardoso--Martins--Robbiano--Rojo \cite[Theorem~2.1, equation (2.4)]{CMRR}.
+We give the short specialization explicitly.
+
+\begin{corollary}\label{cor:rooted}
+For $t\geq1$, form $H_t$ by attaching one path of $t$ edges to every
+vertex of $H$, identifying that vertex with one endpoint of its path.
+If $H=K_{1,3,3}$ then
+$(\dim H_t,\mm_L(H_t),\mm_Q(H_t))=(4,4,5)$.
+If $H=K_2\vee(2K_2)$ then the triple is $(3,2,3)$.
+Both constructions give infinite pairwise nonisomorphic families of
+connected twin-free graphs. Thus Problem~30 has examples in both directions.
+\end{corollary}
+\begin{proof}
+Write a vertex as $(v,j)$, where $v\in V(H)$ and $0\leq j\leq t$ is
+its depth on the attached path. For a metric basis $B$ of $H$, take
+the landmarks $\{(b,t):b\in B\}$. The distance to $(b,t)$ is $t-j$ if
+$v=b$, and $j+t+d_H(v,b)$ otherwise. A vertex above a basis vertex
+is identified by its unique coordinate at most $t$, then by that
+coordinate's value. All remaining profiles are
+$j+t+r_H(v\mid B)$. They are distinct provided no two outside
+profiles differ by a nonzero constant vector.
+For $K_{1,3,3}$ choose two vertices in each part of size three.
+The outside profiles are $1111,2211,1122$; for $K_2\vee(2K_2)$ choose
+one vertex from each of its three twin pairs. Its outside profiles
+are $111,112,121$. Neither list contains a pair differing by a
+nonzero constant vector. These bases have minimum sizes four and
+three respectively, since a resolving set omits at most one vertex
+from each twin class. Conversely, projection of any resolving set
+of $H_t$ to its base vertices resolves the roots, because
+$d((v,0),(b,j))=d_H(v,b)+j$. Thus $\dim H_t=\dim H$.
+
+For $X=L,Q$, diagonalizing $X(H)$ decomposes $X(H_t)$ into the
+blocks $X(P_{t+1})+\mu E_{00}$, one per base eigenvalue $\mu$,
+with its multiplicity. Each block is irreducible tridiagonal and
+has simple spectrum: an eigenvector's first coordinate determines
+all subsequent coordinates by the row recurrence, and cannot be zero.
+Its characteristic polynomial has the form $F(z)-\mu R(z)$,
+where $R$ is the polynomial of the endpoint-deleted path block.
+Consecutive endpoint minors are coprime: a common zero propagated
+down the determinant recurrence would make the final constant
+minor $1$ vanish. Hence $F$ and $R$ have no common zero, and blocks
+for distinct $\mu$ have disjoint spectra. It follows that
+$\mm_X(H_t)=\mm_X(H)$.
+The base spectra are
+\[
+\begin{array}{c|cc}
+H&\operatorname{Spec}L&\operatorname{Spec}Q\\\hline
+K_{1,3,3}&0,4^{(4)},7^{(2)}&1,4^{(5)},9\\
+K_2\vee(2K_2)&0,2,4^{(2)},6^{(2)}&2^{(3)},4^{(2)},8.
+\end{array}
+\]
+These agree with the cited base formulas.
+Both bases have minimum degree at least two, so the roots in $H_t$
+have degree at least three and have distinct attached neighbors.
+The nonroots have degree at most two and lie on pendant paths:
+none lies on a triangle or quadrilateral, and distinct leaves have
+distinct parents. These facts exclude adjacent and nonadjacent twins,
+including a root paired with a nonroot. Connectivity is immediate,
+and the orders $|V(H)|(t+1)$ distinguish the members of either family.
+\end{proof}
+
+\section{Coverage and accompanying checks}
+For the modular-partition part of Problem~32, the following general
+lower bound is already implicit in Belmonte--Fomin--Golovach--Ramanujan
+\cite[Section~4, Lemma~7, p.~16]{BFG}.
+For a proper module $M$, let $\rho(M)$ be the minimum number of
+landmarks in $M$ separating its vertices using distances in $G[M]$
+with every distance capped at two (including disconnected pairs).
+\begin{corollary}\label{cor:module}
+If $M_1,\ldots,M_s$ are pairwise disjoint proper modules in a connected
+graph, then $\dim G\geq\sum_i\rho(M_i)$.
+\end{corollary}
+\begin{proof}
+Every vertex outside a module has the same distance to all its members,
+so only landmarks inside it can separate them. Connectivity makes
+distances between its members equal to the capped induced distances.
+Thus every resolving set has at least $\rho(M_i)$ members in each $M_i$;
+disjointness permits summation.
+\end{proof}
+For a twin class of size $m$, this gives $\rho=m-1$.
+The source's open problems are in \cite[Section~9, p.~27]{AKS}.
+\begin{center}\small
+\begin{tabular}{@{}p{27mm}p{118mm}@{}}
+\toprule
+Source item&Coverage\\\midrule
+Problem 28&Partially answered: a twin-free mechanism, via short-path
+symmetry and spectral collisions; the characterization of all connected
+graphs is not covered.\\
+Problem 29&Answered for $\Th_{3,3,r}$, every $r\geq2$
+(Corollary~\ref{cor:complete}), for $\Theta_{n,n+1,n+1}$, $n\ge2$
+(Theorem~\ref{pg:thm:adjacent}), and for distinct mixed-parity lengths
+at least two (Theorem~\ref{ar:thm:complete}). The two metric-dimension-three
+families are excluded by Corollary~\ref{pg:cor:metric}. A full classification
+of the remaining repeated-length and direct-edge cases is not asserted.\\
+Problem 30&Answered: yes, by Theorem~\ref{thm:main}. Corollary~\ref{cor:rooted}
+also supplies both directions from prior rooted-product theorems.\\
+Problem 31&Not covered: one graph per relevant order does not improve
+the exponential lower bound of the source's Corollary~24.\\
+Problem 32&Prior modular lower bound reproved as
+Corollary~\ref{cor:module}; an equitable invariant-subspace example is
+supplied below. General spectral-equality criteria are not covered.\\
+Problem 33&Not covered: the theta graph has no pendant branches;
+Corollary~\ref{cor:rooted} attaches only one path per root, rather
+than the question's $p_i\geq2$ copies.\\
+\cite[Table~2, row~2]{AKS}&Prior proof cited: the aggregate metric and
+multiplicity values at $r=2$; the factorization above specifies its
+repeated eigenvalues.\\
+\cite[Theorem~25, Corollary~26]{AKS}&Prior proof cited: the twin-bearing
+$\Th_{2,2,r}$ separation families; not a twin-free answer to Problem~30.\\
+\cite[Theorems~8, 14]{KSS}&Reproved for the resolving-pair cases;
+prior proof Knor--Sedlar--\v{S}krekovski (2022). The exceptional metric
+dimensions are taken from their Theorem~8.\\
+\cite[Theorem~4.4]{BFM}&Prior proof cited: the later alternative
+metric-dimension proof of Benakli--Froitzheim--Martinez (2025), with
+parameters $(2,2,r-1)$, after reordering.\\
+\cite[Corollary~8.1]{PP}&Reproved specialization;
+prior proof Paone--Paone (2026): multiplicity at $Q$-eigenvalue $2$.\\
+\cite[Corollary~16]{BK}&Reproved; prior proof Bahmani--Kiani
+(2015/2016): periodicity at $1,3$, not exclusion of other repeated roots.\\
+\cite{J,FW,CMRR}&Prior results specialized and proved explicitly
+in Corollary~\ref{cor:rooted}; the base spectra are from \cite{AKS}.\\
+\cite[Section~4, Lemma~7]{BFG}&Reproved; prior proof
+Belmonte--Fomin--Golovach--Ramanujan (2016): modular lower bound.\\
+Signless-only requirement for $\Th_{3,3,r}$&Not posed for this subfamily; obstruction
+proved by Corollary~\ref{cor:complete}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+All Problems 28--33 in this table refer to \cite[Section~9, p.~27]{AKS}.
+For Problem~32, the cells $\{a,c\},\{b,d\}$ and all remaining singleton
+cells form an equitable partition for both matrices: it is the orbit
+partition of the short-path swap. Its cell-constant subspace is exactly
+the symmetric subspace above, while its orthogonal complement is the
+two-dimensional antisymmetric subspace, with eigenvalues $1,3$.
+Their collisions with symmetric eigenvalues produce the equalities
+without twins. This decomposition is an example, not a general partition
+lower-bound theorem.
+Corollary~\ref{cor:module} supplies the separate modular lower bound.
+The metric dimension also follows from \cite[arXiv version, Theorems~8 and~14]{KSS};
+the explicit resolving pairs give direct certificates outside $r=3,5$.
+The preceding written proofs establish the all-parameter statements. The accompanying \texttt{verify.py} checks
+every integer $2\leq r\leq40$ by exact distance calculations and
+polynomial greatest common divisors. In particular, for $1\leq k\leq6$:
+\[
+ \gcd(\chi_L,\chi_L')=(z-1)(z-3),\qquad
+ \gcd(\chi_Q,\chi_Q')=1.
+\]
+For $r=3,5$ it exhausts all pairs and supplies a resolving triple;
+otherwise it checks the displayed resolving pair. It also checks the
+endpoint factorization, all twenty-four singular systems, the exceptional
+length-two factors and Corollary~\ref{cor:two}. It also checks both bases
+of Corollary~\ref{cor:rooted} for attached paths of one through four edges:
+connectivity, twin-freeness, leaf resolving sets and exact spectral
+multiplicities. These finite checks support,
+but are not premises of, the
+all-parameter proof.
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/d9bb8a406783c5222849b798f3c2ab738f653d75/D5/S3/Combinatorics/SpectralGraph/TwinFreeThetaSeparation.lean}{\texttt{TwinFreeThetaSeparation.result}}
+has as its conclusion the existence of an infinite pairwise nonisomorphic family of
+connected twin-free graphs with exactly one equality. Its witnesses are
+$\Th_{3,3,6k+4}$, $k\geq1$, and its conclusion does not specify repeated
+eigenvalues or classify other lengths. The full multiplicity classification,
+the distance formulas and Corollaries~\ref{cor:two}, \ref{cor:rooted} have the written proofs
+above. The uniform bound, adjacent-length classification and distinct-length
+arithmetic criteria also have the written proofs above; their finite domains
+are stated separately in the accompanying checkers.
+
+\begin{thebibliography}{12}\small
+\bibitem{AKS} M.~R.~Alfuraidan, S.~Khan and L.~Sauras-Altuzarra,
+\emph{Metric dimension and maximum eigenvalue multiplicity of graph
+Laplacians}, arXiv:2610.26875v1 (2026).
+\url{https://arxiv.org/abs/2610.26875v1}.
+\bibitem{KSS} M.~Knor, J.~Sedlar and R.~\v{S}krekovski,
+\emph{Remarks on the vertex and the edge metric dimension of 2-connected
+graphs}, Mathematics \textbf{10} (2022), no.~14, 2411.
+\url{https://doi.org/10.3390/math10142411}.
+Theorem~14 is also in arXiv:2203.07335v1, p.~10.
+\bibitem{PP} A.~Paone and M.~Paone,
+\emph{Line-graph inertia of roses and generalized theta graphs},
+version~1.0, 1~August 2026, Corollary~8.1, pp.~10--11.
+\url{https://doi.org/10.5281/zenodo.21744051}.
+\bibitem{BFM} N.~Benakli, N.~Froitzheim and D.~Martinez,
+\emph{Metric dimension of generalized theta graphs},
+arXiv:2510.12100v1, 14~October 2025, Theorem~4.4, p.~11.
+\url{https://arxiv.org/abs/2510.12100v1}.
+\bibitem{BK} A.~Bahmani and D.~Kiani,
+\emph{Graph reduction techniques and the multiplicity of the Laplacian
+eigenvalues}, arXiv:1512.08265v5 (2016), first posted 27~December 2015.
+\url{https://arxiv.org/abs/1512.08265v5}.
+\bibitem{LL} X.~Liu and P.~Lu, \emph{Laplacian spectral characterization
+of dumbbell graphs and theta graphs}, arXiv:1407.5255v2 (2014),
+Proposition~2.6, pp.~3--4.
+\url{https://arxiv.org/abs/1407.5255v2}.
+\bibitem{J} M.~Jannesari, \emph{On the metric dimension of corona
+product of a graph with $K_1$}, Kyungpook Mathematical Journal
+\textbf{63} (2023), 123--129, Theorem~2.2, pp.~125--126.
+\url{https://doi.org/10.5666/KMJ.2022.63.1.123}.
+\bibitem{FW} M.~Feng and K.~Wang, \emph{On the metric dimension and
+fractional metric dimension for hierarchical product of graphs},
+arXiv:1211.1432v1 (2012), Proposition~2.10, pp.~5--6.
+\url{https://arxiv.org/abs/1211.1432v1}.
+\bibitem{CMRR} D.~M.~Cardoso, E.~A.~Martins, M.~Robbiano and O.~Rojo,
+\emph{Copies of a rooted weighted graph attached to an arbitrary
+weighted graph and applications}, Electronic Journal of Linear Algebra
+\textbf{26} (2013), Theorem~2.1, equation (2.4).
+\url{https://doi.org/10.13001/1081-3810.1681}.
+\bibitem{BFG} R.~Belmonte, F.~V.~Fomin, P.~A.~Golovach and
+M.~S.~Ramanujan, \emph{Metric dimension of bounded tree-length graphs},
+arXiv:1602.02610v1 (2016), Section~4, Lemma~7, p.~16.
+\url{https://arxiv.org/abs/1602.02610v1}.
+\bibitem{Batal} A.~Batal, \emph{Bounding the multiplicities of eigenvalues
+of graph matrices in terms of circuit rank}, Hacettepe Journal of Mathematics
+and Statistics \textbf{55} (2026), no.~2, 502--511, Theorem~1.1.
+\url{https://doi.org/10.15672/hujms.1474122}.
+\bibitem{Kronecker} L.~Kronecker, \emph{Zwei S\"atze \"uber Gleichungen
+mit ganzzahligen Coefficienten}, Journal f\"ur die reine und angewandte
+Mathematik \textbf{53} (1857), 173--175.
+\url{https://doi.org/10.1515/crll.1857.53.173}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,6283 @@
+{
+  "schema_version": 1,
+  "sympy_version": "1.14.0",
+  "scope": "All simple theta edge triples 1 <= a <= b <= c <= 12, b >= 2",
+  "arithmetic": "Exact graph distances and rational polynomial square-free decomposition",
+  "independent_direct_determinants": true,
+  "counts": {
+    "both": 65,
+    "neither": 209,
+    "Q_only": 21,
+    "L_only": 57
+  },
+  "equal_length_spectral_checks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "cases": [
+    {
+      "lengths": [
+        1,
+        2,
+        2
+      ],
+      "order": 4,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        2
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        3
+      ],
+      "order": 5,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        4
+      ],
+      "order": 6,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        5
+      ],
+      "order": 7,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        6
+      ],
+      "order": 8,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        7
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        8
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        9
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        10
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        11
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        2,
+        12
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        3
+      ],
+      "order": 6,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        4
+      ],
+      "order": 7,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        5
+      ],
+      "order": 8,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        6
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        7
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        8
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        9
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        10
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        11
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        3,
+        12
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        4
+      ],
+      "order": 8,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        5
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        6
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        7
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        8
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        9
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        10
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        11
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        4,
+        12
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        5
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        6
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        7
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        8
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        9
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        10
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        11
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        5,
+        12
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        6
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        7
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        8
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        9
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        10
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        11
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        6,
+        12
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        7
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        5
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        8
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        9
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        10
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        11
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        7,
+        12
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        8,
+        8
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        8,
+        9
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        8,
+        10
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        8,
+        11
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        8,
+        12
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        9,
+        9
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        9,
+        10
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        9,
+        11
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        9,
+        12
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        10,
+        10
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        10,
+        11
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        10,
+        12
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        11,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        1,
+        11,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        1,
+        12,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        2
+      ],
+      "order": 5,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        3
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        3
+      ],
+      "order": 6,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        4
+      ],
+      "order": 7,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        5
+      ],
+      "order": 8,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        6
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        7
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        8
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        9
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        10
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        11
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        2,
+        12
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        4
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        3
+      ],
+      "order": 7,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        4
+      ],
+      "order": 8,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        5
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        6
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        7
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        8
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        9
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        10
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        11
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        3,
+        12
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        4
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        5
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        6
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        7
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        8
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        9
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        10
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        11
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        4,
+        12
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        5
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        6
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        7
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        8
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        9
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        10
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        11
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        5,
+        12
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        5
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        6
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        7
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        8
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        9
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        10
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        11
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        6,
+        12
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        7
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        8
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        9
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        10
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        11
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        7,
+        12
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        8,
+        8
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        8,
+        9
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        8,
+        10
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        8,
+        11
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        8,
+        12
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        9,
+        9
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        9,
+        10
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        9,
+        11
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        9,
+        12
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        10,
+        10
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        2,
+        10,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        10,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        11,
+        11
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        11,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        2,
+        12,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        3,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        3
+      ],
+      "order": 8,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        4
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        4
+      ],
+      "order": 9,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        5
+      ],
+      "order": 10,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        6
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        7
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        8
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        9
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        10
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        11
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        12
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        4
+      ],
+      "order": 10,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        5
+      ],
+      "order": 11,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        6
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        7
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        8
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        9
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        10
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        11
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        4,
+        12
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        5
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        6
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        7
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        8
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        9
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        10
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        11
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        5,
+        12
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        6
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        7
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        8
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        9
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        10
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        11
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        6,
+        12
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        7
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        8
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        9
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        10
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        11
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        7,
+        12
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        16
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        8,
+        8
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        8,
+        9
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        8,
+        10
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        8,
+        11
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        8,
+        12
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        9,
+        9
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        9,
+        10
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        9,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        9,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        18
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        3,
+        10,
+        10
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        10,
+        11
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        10,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        11,
+        11
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        4,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        11,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        20
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        3,
+        12,
+        12
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        4
+      ],
+      "order": 11,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        5
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        5
+      ],
+      "order": 12,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        6
+      ],
+      "order": 13,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        7
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        8
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        9
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        10
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        11
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        4,
+        12
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        5
+      ],
+      "order": 13,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        6
+      ],
+      "order": 14,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        7
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        8
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        9
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        10
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        11
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        5,
+        12
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        6
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        7
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        8
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        9
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        10
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        11
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        16
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        6,
+        12
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        7
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        8
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        9
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        10
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        11
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        7,
+        12
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        9
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        8,
+        8
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        8,
+        9
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        8,
+        10
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        8,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        18
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        8,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        9,
+        9
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        9,
+        10
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        9,
+        11
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        9,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        10,
+        10
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        10,
+        11
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        20
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        10,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        11,
+        11
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        4,
+        11,
+        12
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        4,
+        12,
+        12
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        5,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        5
+      ],
+      "order": 14,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        6
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        6
+      ],
+      "order": 15,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        7
+      ],
+      "order": 16,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        8
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        9
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        10
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        11
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        5,
+        12
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        10
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        6
+      ],
+      "order": 16,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        7
+      ],
+      "order": 17,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        8
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        9
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        10
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        11
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        6,
+        12
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        7
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        8
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        9
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        10
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        18
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        7,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        19
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        8,
+        8
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        8,
+        9
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        8,
+        10
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        8,
+        11
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        8,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        11
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        9,
+        9
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        9,
+        10
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        20
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        9,
+        11
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        9,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        21
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        10,
+        10
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        5,
+        10,
+        11
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        10,
+        12
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        11,
+        11
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        6,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        11,
+        12
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        23
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        5,
+        12,
+        12
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        6
+      ],
+      "order": 17,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        7
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        7
+      ],
+      "order": 18,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        8
+      ],
+      "order": 19,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        9
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        10
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        11
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        6,
+        12
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        7
+      ],
+      "order": 19,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        8
+      ],
+      "order": 20,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        9
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        10
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        11
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        7,
+        12
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        8,
+        8
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        8,
+        9
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        20
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        8,
+        10
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        8,
+        11
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        21
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        8,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        9,
+        9
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        9,
+        10
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        9,
+        11
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        9,
+        12
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        10,
+        10
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        14
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        10,
+        11
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        23
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        10,
+        12
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        14
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        6,
+        11,
+        11
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        11,
+        12
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        6,
+        12,
+        12
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        7,
+        15
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        7
+      ],
+      "order": 20,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        8
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        8
+      ],
+      "order": 21,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        14
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        9
+      ],
+      "order": 22,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        10
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        11
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        7,
+        12
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        14
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        8,
+        8
+      ],
+      "order": 22,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        14
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        7,
+        8,
+        9
+      ],
+      "order": 23,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        8,
+        10
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        8,
+        11
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        8,
+        12
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        7,
+        9,
+        9
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        8,
+        15
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        7,
+        9,
+        10
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        23
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        9,
+        11
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        8,
+        15
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        9,
+        12
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        24
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        10,
+        10
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        10,
+        11
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        10,
+        12
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        15
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        11,
+        11
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        8,
+        16
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        11,
+        12
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        26
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        7,
+        12,
+        12
+      ],
+      "order": 30,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        16
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        8,
+        8,
+        8
+      ],
+      "order": 23,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        9
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        8,
+        9
+      ],
+      "order": 24,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        16
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        8,
+        10
+      ],
+      "order": 25,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        8,
+        11
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        16
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        8,
+        8,
+        12
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        16
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        8,
+        9,
+        9
+      ],
+      "order": 25,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        16
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        9,
+        10
+      ],
+      "order": 26,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        9,
+        11
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        9,
+        12
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        10,
+        10
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        9,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        10,
+        11
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        26
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        10,
+        12
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        9,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        11,
+        11
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        8,
+        11,
+        12
+      ],
+      "order": 30,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        17
+      ],
+      "mm_L": 1,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        8,
+        12,
+        12
+      ],
+      "order": 31,
+      "metric_dimension": 2,
+      "resolving_set": [
+        9,
+        18
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        9,
+        9,
+        9
+      ],
+      "order": 26,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        10
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        9,
+        10
+      ],
+      "order": 27,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        18
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        9,
+        11
+      ],
+      "order": 28,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        9,
+        12
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        18
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        9,
+        10,
+        10
+      ],
+      "order": 28,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        18
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        9,
+        10,
+        11
+      ],
+      "order": 29,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        10,
+        12
+      ],
+      "order": 30,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        11,
+        11
+      ],
+      "order": 30,
+      "metric_dimension": 2,
+      "resolving_set": [
+        10,
+        19
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        11,
+        12
+      ],
+      "order": 31,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        29
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        9,
+        12,
+        12
+      ],
+      "order": 32,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        19
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        10,
+        10,
+        10
+      ],
+      "order": 29,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        11
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        10,
+        10,
+        11
+      ],
+      "order": 30,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        20
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        10,
+        10,
+        12
+      ],
+      "order": 31,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        1,
+        2
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        10,
+        11,
+        11
+      ],
+      "order": 31,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        20
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        10,
+        11,
+        12
+      ],
+      "order": 32,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        1
+      ],
+      "mm_L": 1,
+      "mm_Q": 1,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        10,
+        12,
+        12
+      ],
+      "order": 33,
+      "metric_dimension": 2,
+      "resolving_set": [
+        11,
+        21
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        11,
+        11,
+        11
+      ],
+      "order": 32,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        12
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        11,
+        11,
+        12
+      ],
+      "order": 33,
+      "metric_dimension": 2,
+      "resolving_set": [
+        2,
+        22
+      ],
+      "mm_L": 2,
+      "mm_Q": 1,
+      "L_equality": true,
+      "Q_equality": false
+    },
+    {
+      "lengths": [
+        11,
+        12,
+        12
+      ],
+      "order": 34,
+      "metric_dimension": 2,
+      "resolving_set": [
+        0,
+        22
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": true,
+      "Q_equality": true
+    },
+    {
+      "lengths": [
+        12,
+        12,
+        12
+      ],
+      "order": 35,
+      "metric_dimension": 3,
+      "resolving_set": [
+        0,
+        2,
+        13
+      ],
+      "mm_L": 2,
+      "mm_Q": 2,
+      "L_equality": false,
+      "Q_equality": false
+    }
+  ],
+  "adjacent_length_spectral_checks": [
+    {
+      "n": 2,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 2,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 3,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 3,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 4,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 4,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 5,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 5,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 6,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 6,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 7,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 7,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 8,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 8,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 9,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 9,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 10,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 10,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 11,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 11,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 12,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 12,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 13,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 13,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 14,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 14,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 15,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 15,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 16,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 16,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 17,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 17,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 18,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 18,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 19,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 19,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 20,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 20,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 21,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 21,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 22,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 22,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 23,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 23,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 24,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 24,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 25,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 25,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 26,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 26,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 27,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 27,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 28,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 28,
+      "repeated_Q_eigenvalues": []
+    },
+    {
+      "n": 29,
+      "mm_L": 2,
+      "mm_Q": 2,
+      "distinct_repeated_L_roots": 29,
+      "repeated_Q_eigenvalues": [
+        2
+      ]
+    },
+    {
+      "n": 30,
+      "mm_L": 2,
+      "mm_Q": 1,
+      "distinct_repeated_L_roots": 30,
+      "repeated_Q_eigenvalues": []
+    }
+  ]
+}

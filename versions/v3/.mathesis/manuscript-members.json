@@ -1,0 +1,76 @@
+{
+  "archive_bytes": 50345,
+  "archive_sha256": "40fbd706f2d197a093444440a13e7f4c194da734fffe14178590fdeadef826db",
+  "format": "zip",
+  "gap": null,
+  "members": {
+    "versions/v3/manuscript/README.md": {
+      "archive_path": "README.md",
+      "bytes": 5905,
+      "sha256": "4e804dd5cf8b0c0c10f6b86a81f67bb63b9c13d16522cadd178f4989d68085f1"
+    },
+    "versions/v3/manuscript/arithmetic-checks.json": {
+      "archive_path": "arithmetic-checks.json",
+      "bytes": 283871,
+      "sha256": "ec35f6b2c680463df782ce944730022101873f20777d9661969d8ef11a67a843"
+    },
+    "versions/v3/manuscript/check_singular.py": {
+      "archive_path": "check_singular.py",
+      "bytes": 9124,
+      "sha256": "61e6feb15e0a1b2a5fc8e32ad4a16f1e67c6df31f7a4ca392b133acb8636a7ce"
+    },
+    "versions/v3/manuscript/checks.json": {
+      "archive_path": "checks.json",
+      "bytes": 31606,
+      "sha256": "34394077549e449a13ca9bdc42a0f6a692c607c758d49ded22c79214151bf280"
+    },
+    "versions/v3/manuscript/extended-check.json": {
+      "archive_path": "extended-check.json",
+      "bytes": 305,
+      "sha256": "709e9d6be3f8a669673e417b22237af1f68ff2f90a48ac9536061104b10a2d57"
+    },
+    "versions/v3/manuscript/metadata.json": {
+      "archive_path": "metadata.json",
+      "bytes": 1715,
+      "sha256": "27674563a551418faee015ec3c5ca7071980fa7944ec8c6cc93b2bc51fd9fdc5"
+    },
+    "versions/v3/manuscript/note.tex": {
+      "archive_path": "note.tex",
+      "bytes": 57374,
+      "sha256": "29949300aae0deb28963d7d25a6e6c6eacc3b73571d1ed7f697103f6ebef286b"
+    },
+    "versions/v3/manuscript/requirements.txt": {
+      "archive_path": "requirements.txt",
+      "bytes": 28,
+      "sha256": "47fd19021144e071cc43b6e265aafada0056abe89724ad95bd6e3a8e37995b94"
+    },
+    "versions/v3/manuscript/source-manifest.json": {
+      "archive_path": "source-manifest.json",
+      "bytes": 1536,
+      "sha256": "da0e259f996ecd27806031487ad598c1d7a4b6bce1b033913c8133c7daccbb48"
+    },
+    "versions/v3/manuscript/theta-census.json": {
+      "archive_path": "theta-census.json",
+      "bytes": 97816,
+      "sha256": "7ff1937ed1fa4a98c1db68cbb64b909057b7af495bb552eb5fab40fa42010ed6"
+    },
+    "versions/v3/manuscript/theta_census.py": {
+      "archive_path": "theta_census.py",
+      "bytes": 7356,
+      "sha256": "7c2db4f6ca6987c0575a0d5ff3808a9941ed5e754bc755d57962fc16f74c83c9"
+    },
+    "versions/v3/manuscript/verify.py": {
+      "archive_path": "verify.py",
+      "bytes": 12663,
+      "sha256": "a557c43a0a8f6ad87382b3236d78994a6623e9828383a938aec5c98e02d6e1d7"
+    },
+    "versions/v3/manuscript/verify_extended.py": {
+      "archive_path": "verify_extended.py",
+      "bytes": 1486,
+      "sha256": "1d96d87014527eeac235717cfc4a3e882afd7d5877ad28176ba10d98e77cdbd5"
+    }
+  },
+  "schema": "mathesis.manuscript-members.v1",
+  "state": "available",
+  "version": 3
+}

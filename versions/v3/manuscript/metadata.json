@@ -1,0 +1,23 @@
+{
+  "id": "aks2610-twin-free-theta-separation",
+  "revision": 3,
+  "problem_ids": [
+    "aks2610"
+  ],
+  "topic": "Twin-free separation and arithmetic spectral classification of theta graphs",
+  "title": "Twin-free families and arithmetic criteria for Alfuraidan–Khan–Sauras-Altuzarra’s theta-graph problems: a spectral extension of Knor–Sedlar–Škrekovski",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "For Problems 29 and 30 of Alfuraidan, Khan and Sauras-Altuzarra, arXiv:2610.26875v1, Section 9, p.27, we extend the metric-dimension classification of Knor, Sedlar and Škrekovski (2022). The note gives a uniform bound of two for both theta spectral multiplicities, complete classifications for Theta(3,3,r) and Theta(n,n+1,n+1), and gcd-and-parity criteria for three distinct mixed-parity lengths at least two. Twin-free infinite families realize both separation directions.",
+  "summary": "All retained results have written proofs. Exact finite computations cover Theta(3,3,r), 2 <= r <= 40; the adjacent-length family, 2 <= n <= 30; all 352 simple triples with maximum edge length twelve; and all 765 distinct mixed-parity triples of lengths 2 through 20. The pinned Lean declaration establishes only the original infinite separating-family existence and pairwise nonisomorphism.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/d9bb8a406783c5222849b798f3c2ab738f653d75/D5/S3/Combinatorics/SpectralGraph/TwinFreeThetaSeparation.lean"
+}
